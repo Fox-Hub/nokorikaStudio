@@ -29,8 +29,8 @@ export const apps = [
     nameJa: 'KoeCare',
     category: { ja: '騒音計測', en: 'Noise meter' },
     summary: {
-      ja: '身のまわりの音を計測し、わかりやすく把握するための騒音計測アプリ。Google Play で公開中。',
-      en: 'A noise meter app that helps you measure and understand everyday sound levels. Available on Google Play.',
+      ja: '身のまわりの音を計測し、わかりやすく把握するための騒音計測アプリ。Google Play・App Store で公開中。',
+      en: 'A noise meter app that helps you measure and understand everyday sound levels. Available on Google Play and the App Store.',
     },
     status: {
       stage: koecareReleaseStatus.stage,

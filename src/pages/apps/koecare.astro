@@ -8,7 +8,7 @@ import { apps } from '../../data/apps.js';
 import { koecareReleaseStatus } from '../../data/status.js';
 
 const app = apps.find((a) => a.id === 'koecare') ?? {
-  status: { ja: 'Google Play で公開中', en: 'Available on Google Play' },
+  status: { ja: 'Google Play ・ App Store で公開中', en: 'Available on Google Play & the App Store' },
 };
 
 const screenshots = [
@@ -40,6 +40,15 @@ const screenshots = [
 
 const devLog = [
   {
+    date: '2026.11.17',
+    title: { ja: 'App Store で公開を開始', en: 'Now available on the App Store' },
+    body: {
+      ja: 'iOS版 KoeCare を App Store で公開しました。Google Play に加え、iPhone でも周囲の音量計測やしきい値アラートをご利用いただけます。',
+      en: 'KoeCare is now on the App Store. Alongside Google Play, iPhone users can measure ambient volume and use threshold alerts.',
+    },
+    appStoreLink: true,
+  },
+  {
     date: '2026.11.12',
     title: { ja: 'Google Play で公開を開始', en: 'Now available on Google Play' },
     body: {
@@ -61,8 +70,8 @@ const devLog = [
 <Layout
   title="KoeCare | 騒音計測アプリ｜Nokorika Studio"
   titleEn="KoeCare | Noise Meter｜Nokorika Studio"
-  description="騒音計測アプリ KoeCare の紹介ページです。Google Play で公開中。"
-  descriptionEn="KoeCare is a noise meter app by Nokorika Studio, available on Google Play."
+  description="騒音計測アプリ KoeCare の紹介ページです。Google Play・App Store で公開中。"
+  descriptionEn="KoeCare is a noise meter app by Nokorika Studio, available on Google Play and the App Store."
 >
   <Header slot="header" />
 
@@ -89,7 +98,10 @@ const devLog = [
         <span class="tag">
           <Bi ja={app.status.ja} en={app.status.en} />
         </span>
-        <StoreBadges storeUrl={koecareReleaseStatus.storeUrl} />
+        <StoreBadges
+          storeUrl={koecareReleaseStatus.storeUrl}
+          appStoreUrl={koecareReleaseStatus.appStoreUrl}
+        />
       </div>
     </div>
   </section>
@@ -103,12 +115,15 @@ const devLog = [
       </h2>
       <p class="body-text" data-reveal>
         <Bi
-          ja="周囲の音量を数値で確認できる騒音計測アプリです。計測のわかりやすさと見やすさに集中し、しきい値アラートや履歴で日常の騒音を把握しやすくしています。"
-          en="A noise meter that shows ambient sound levels as clear numbers. It focuses on readable measurement, with threshold alerts and history to help you grasp everyday noise."
+          ja="周囲の音量を数値で確認できる騒音計測アプリです。計測のわかりやすさと見やすさに集中し、しきい値アラートや履歴で日常の騒音を把握しやすくしています。Google Play・App Store で公開しています。"
+          en="A noise meter that shows ambient sound levels as clear numbers. It focuses on readable measurement, with threshold alerts and history to help you grasp everyday noise. Available on Google Play and the App Store."
         />
       </p>
       <div class="overview-store" data-reveal>
-        <StoreBadges storeUrl={koecareReleaseStatus.storeUrl} />
+        <StoreBadges
+          storeUrl={koecareReleaseStatus.storeUrl}
+          appStoreUrl={koecareReleaseStatus.appStoreUrl}
+        />
       </div>
     </div>
   </section>
@@ -156,8 +171,8 @@ const devLog = [
       </h2>
       <p class="body-text product-lead" data-reveal>
         <Bi
-          ja="クローズドテストから Google Play 公開までの履歴です。KoeCare のこれまでの歩みをまとめています。"
-          en="A timeline from closed testing to the Google Play release — KoeCare’s progress so far."
+          ja="クローズドテストから Google Play・App Store 公開までの履歴です。KoeCare のこれまでの歩みをまとめています。"
+          en="A timeline from closed testing to releases on Google Play and the App Store — KoeCare’s progress so far."
         />
       </p>
 
@@ -167,6 +182,11 @@ const devLog = [
             <span class="devlog-date mono">{entry.date}</span>
             <p class="devlog-title"><Bi ja={entry.title.ja} en={entry.title.en} /></p>
             <p class="devlog-body"><Bi ja={entry.body.ja} en={entry.body.en} /></p>
+            {entry.appStoreLink && koecareReleaseStatus.appStoreUrl && (
+              <a class="devlog-link" href={koecareReleaseStatus.appStoreUrl} target="_blank" rel="noopener noreferrer">
+                <Bi ja="App Store のアプリページを見る" en="Open the App Store listing" />
+              </a>
+            )}
             {entry.storeLink && koecareReleaseStatus.storeUrl && (
               <a class="devlog-link" href={koecareReleaseStatus.storeUrl} target="_blank" rel="noopener noreferrer">
                 <Bi ja="Google Play のアプリページを見る" en="Open the Google Play listing" />

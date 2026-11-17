@@ -21,8 +21,8 @@ export const releaseStatus = {
 
 export const koecareReleaseStatus = {
   stage: 'released',
-  ja: 'Google Play で公開中',
-  en: 'Available on Google Play',
+  ja: 'Google Play ・ App Store で公開中',
+  en: 'Available on Google Play & the App Store',
   storeUrl: 'https://play.google.com/store/apps/details?id=com.nokorikastudio.koecare',
-  appStoreUrl: null,
+  appStoreUrl: 'https://apps.apple.com/jp/app/koecare-%E5%9C%A8%E5%AE%85-%E4%BC%9A%E8%AD%B0%E3%81%AE%E5%A3%B0%E3%82%B1%E3%82%A2/id6834662370',
 };
