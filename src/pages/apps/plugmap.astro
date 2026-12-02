@@ -73,26 +73,42 @@ const syncPoints = [
 const screenshots = [
   {
     src: '/images/plugmap-home.png',
-    title: { ja: 'ホーム', en: 'Home' },
-    caption: {
-      ja: 'デバイスとケーブルの一覧から、接続マップへすぐ入れます。',
-      en: 'Jump from your device and cable list into the connection map.',
-    },
-  },
-  {
-    src: '/images/plugmap-map.png',
     title: { ja: '接続マップ', en: 'Connection map' },
     caption: {
-      ja: 'ケーブルとポートのつながりを視覚的に確認できます。',
-      en: 'See cable and port relationships visually.',
+      ja: '出力・ケーブル・入力を並べて、つながりの全体像をひと目で確認できます。余りケーブルも下で整理できます。',
+      en: 'See outputs, cables, and inputs side by side. Spare cables stay organized below the map.',
     },
   },
   {
-    src: '/images/plugmap-account.png',
-    title: { ja: 'アカウント', en: 'Account' },
+    src: '/images/plugmap-add-device.png',
+    title: { ja: 'デバイス追加', en: 'Add device' },
     caption: {
-      ja: 'メール／Google／Apple でログインし、クラウド同期を有効にできます。',
-      en: 'Sign in with email, Google, or Apple to enable cloud sync.',
+      ja: '製品名・種類・役割を選んで登録。未接続の端末はマップの「ほか」に入ります。',
+      en: 'Register a product name, type, and role. Unconnected devices land in “Other” on the map.',
+    },
+  },
+  {
+    src: '/images/plugmap-add-cable.png',
+    title: { ja: 'ケーブル追加', en: 'Add cable' },
+    caption: {
+      ja: '規格や長さを選んで余りケーブルとして追加し、接続の起点にできます。',
+      en: 'Pick a standard and length to add a spare cable you can use as a connection starting point.',
+    },
+  },
+  {
+    src: '/images/plugmap-search.png',
+    title: { ja: 'ケーブル検索', en: 'Search cables' },
+    caption: {
+      ja: '使用中と余りをまとめて検索。名前・規格・接続先でも絞り込めます。',
+      en: 'Search in-use and spare cables together, and filter by name, standard, or destination.',
+    },
+  },
+  {
+    src: '/images/plugmap-login.png',
+    title: { ja: 'ログイン', en: 'Sign in' },
+    caption: {
+      ja: 'Google / Apple、またはメールでログインすると、編集内容がクラウドへ自動同期されます。',
+      en: 'Sign in with Google, Apple, or email to sync edits to the cloud automatically.',
     },
   },
 ];
@@ -266,7 +282,7 @@ const devLog = [
     </div>
   </section>
 
-  <section id="screens">
+  <section id="screenshots">
     <span class="section-number mono">04</span>
     <div class="wrap">
       <p class="eyebrow"><Bi ja="画面" en="Screens" /></p>
@@ -275,27 +291,57 @@ const devLog = [
       </h2>
       <p class="body-text product-lead" data-reveal>
         <Bi
-          ja="ホーム・接続マップ・アカウントの画面イメージです。公開に向けて差し替えます。"
-          en="Home, connection map, and account screens. Placeholders until release assets are ready."
+          ja="接続マップ、登録、検索、ログインの実機スクリーンショットです。左右の矢印や横スクロールでご覧いただけます。"
+          en="Screenshots of the connection map, registration, search, and sign-in. Use the arrows or scroll sideways to browse."
         />
       </p>
 
-      <div class="draft-grid" data-reveal="stagger">
+      <div class="rail" data-screenshot-rail data-reveal="stagger">
         {screenshots.map((s) => (
-          <figure class="draft-card">
-            <div class="draft-frame">
-              <img src={s.src} alt={s.title.ja} loading="lazy" data-shot-img />
-              <div class="draft-placeholder" data-shot-placeholder hidden>
-                <span class="mono">SCREEN</span>
-                <Bi ja="画像準備中" en="Image coming soon" />
-              </div>
+          <figure class="rail-card" data-rail-card>
+            <span class="pin" aria-hidden="true"></span>
+            <div class="rail-frame" data-tilt>
+              <img src={s.src} alt={`${s.title.ja} / ${s.title.en}`} loading="lazy" />
             </div>
-            <figcaption>
+            <figcaption class="rail-caption">
               <strong><Bi ja={s.title.ja} en={s.title.en} /></strong>
               <Bi ja={s.caption.ja} en={s.caption.en} />
             </figcaption>
           </figure>
         ))}
+      </div>
+
+      <div class="rail-controls">
+        <button
+          type="button"
+          class="rail-arrow"
+          data-rail-prev
+          aria-label="Previous screenshot / 前の画面"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="rail-dots">
+          {screenshots.map((s, i) => (
+            <button
+              type="button"
+              data-rail-dot
+              class={i === 0 ? 'is-active' : ''}
+              aria-label={`${s.title.ja} / ${s.title.en}`}
+            ></button>
+          ))}
+        </div>
+        <button
+          type="button"
+          class="rail-arrow"
+          data-rail-next
+          aria-label="Next screenshot / 次の画面"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
@@ -442,7 +488,7 @@ const devLog = [
     #overview > .wrap,
     #product > .wrap,
     #sync > .wrap,
-    #screens > .wrap,
+    #screenshots > .wrap,
     #devlog > .wrap {
       position: relative;
       z-index: 1;
@@ -450,10 +496,19 @@ const devLog = [
     #overview h2,
     #product h2,
     #sync h2,
-    #screens h2,
+    #screenshots h2,
     #devlog h2 {
       font-size: clamp(1.4rem, 2.6vw, 1.9rem);
       margin: 10px 0 16px;
+    }
+    #screenshots .rail-controls {
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #screenshots .rail-dots {
+      justify-content: center;
+      flex: 1;
     }
     .product-lead {
       margin-bottom: 36px;
@@ -517,58 +572,6 @@ const devLog = [
       text-underline-offset: 3px;
     }
 
-    .draft-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(20px, 4vw, 32px);
-    }
-    .draft-card {
-      margin: 0;
-    }
-    .draft-frame {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      max-height: 420px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--paper-raised);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-    .draft-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .draft-placeholder {
-      display: grid;
-      place-items: center;
-      gap: 8px;
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 24px;
-    }
-    .draft-placeholder .mono {
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      color: var(--status);
-    }
-    .draft-card figcaption {
-      margin-top: 14px;
-      display: grid;
-      gap: 4px;
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-    }
-    .draft-card figcaption strong {
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-weight: 600;
-    }
-
     @media (max-width: 760px) {
       .hero-grid {
         grid-template-columns: 1fr;
@@ -576,27 +579,6 @@ const devLog = [
       .feature-grid {
         grid-template-columns: 1fr;
       }
-      .draft-grid {
-        grid-template-columns: 1fr;
-      }
-      .draft-frame {
-        max-height: 360px;
-        max-width: 240px;
-        margin-inline: auto;
-      }
     }
   </style>
-
-  <script>
-    function showShotPlaceholder(img) {
-      img.style.display = 'none';
-      const ph = img.parentElement?.querySelector('[data-shot-placeholder]');
-      if (ph) ph.hidden = false;
-    }
-
-    document.querySelectorAll('[data-shot-img]').forEach((img) => {
-      img.addEventListener('error', () => showShotPlaceholder(img));
-      if (img.complete && img.naturalWidth === 0) showShotPlaceholder(img);
-    });
-  </script>
 </Layout>
