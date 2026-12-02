@@ -1,0 +1,602 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Bi from '../../components/Bi.astro';
+import StoreBadges from '../../components/StoreBadges.astro';
+import { apps } from '../../data/apps.js';
+import { plugmapReleaseStatus } from '../../data/status.js';
+
+const app = apps.find((a) => a.id === 'plugmap') ?? {
+  status: { ja: '開発中', en: 'In development' },
+};
+
+const features = [
+  {
+    num: '01',
+    title: { ja: 'デバイスとケーブルを登録', en: 'Register devices & cables' },
+    body: {
+      ja: 'ルーター、PC、モニターなどの端末と、つなぐケーブルを登録して一覧で把握できます。',
+      en: 'Add routers, PCs, monitors, and the cables that connect them — keep the inventory clear.',
+    },
+  },
+  {
+    num: '02',
+    title: { ja: '接続をマップで整理', en: 'Map every connection' },
+    body: {
+      ja: 'どのポートがどのケーブルでどこへつながっているかを、マップ上で追えるようにします。',
+      en: 'See which port links where, through which cable, on a single connection map.',
+    },
+  },
+  {
+    num: '03',
+    title: { ja: '未ログインでも端末内で完結', en: 'Works offline on-device' },
+    body: {
+      ja: 'ログインしなくても端末内の JSON に保存されるので、まずは手元だけで使い始められます。',
+      en: 'Without an account, data stays in on-device JSON — start locally whenever you like.',
+    },
+  },
+  {
+    num: '04',
+    title: { ja: 'ログインでクラウド自動同期', en: 'Cloud sync when signed in' },
+    body: {
+      ja: 'メール／Google／Apple でログインすると、追加・接続・削除のたびにクラウドへ自動同期します。',
+      en: 'Sign in with email, Google, or Apple and every add, connect, or delete syncs automatically.',
+    },
+  },
+];
+
+const syncPoints = [
+  {
+    title: { ja: '端末内 JSON', en: 'On-device JSON' },
+    body: {
+      ja: '未ログイン時はクラウドへ送らず、端末内だけに保存します。',
+      en: 'While signed out, nothing is sent to the cloud — storage stays on the device.',
+    },
+  },
+  {
+    title: { ja: '編集のたびに upsert', en: 'Upsert on every edit' },
+    body: {
+      ja: 'ログイン中は端末保存のあと、クラウドへ自動で反映します（last-write-wins）。',
+      en: 'While signed in, local saves are followed by an automatic cloud upsert (last-write-wins).',
+    },
+  },
+  {
+    title: { ja: 'ログアウト後も手元に残る', en: 'Local data after logout' },
+    body: {
+      ja: 'ログアウトしても端末内データは残ります。クラウド側も削除しません。',
+      en: 'Logging out keeps on-device data. Cloud data is not deleted either.',
+    },
+  },
+];
+
+const screenshots = [
+  {
+    src: '/images/plugmap-home.png',
+    title: { ja: 'ホーム', en: 'Home' },
+    caption: {
+      ja: 'デバイスとケーブルの一覧から、接続マップへすぐ入れます。',
+      en: 'Jump from your device and cable list into the connection map.',
+    },
+  },
+  {
+    src: '/images/plugmap-map.png',
+    title: { ja: '接続マップ', en: 'Connection map' },
+    caption: {
+      ja: 'ケーブルとポートのつながりを視覚的に確認できます。',
+      en: 'See cable and port relationships visually.',
+    },
+  },
+  {
+    src: '/images/plugmap-account.png',
+    title: { ja: 'アカウント', en: 'Account' },
+    caption: {
+      ja: 'メール／Google／Apple でログインし、クラウド同期を有効にできます。',
+      en: 'Sign in with email, Google, or Apple to enable cloud sync.',
+    },
+  },
+];
+
+const devLog = [
+  {
+    date: '2026.12.02',
+    title: { ja: '紹介ページを公開', en: 'Product page published' },
+    body: {
+      ja: 'PlugMap の紹介ページを nokorikastudio.com に公開しました。ケーブルとデバイスの接続管理、端末内保存、ログイン時のクラウド同期の概要をまとめています。',
+      en: 'The PlugMap product page is live on nokorikastudio.com, covering connection mapping, on-device storage, and cloud sync when signed in.',
+    },
+  },
+];
+---
+<Layout
+  title="PlugMap | ケーブル接続マップ｜Nokorika Studio"
+  titleEn="PlugMap | Cable Connection Map｜Nokorika Studio"
+  description="ケーブルとデバイスの接続をマップで管理するアプリ PlugMap の紹介ページです。端末内保存に加え、ログイン時はクラウドへ自動同期します。"
+  descriptionEn="PlugMap helps you map cable and device connections. Local storage by default, with automatic cloud sync when signed in."
+>
+  <Header slot="header" />
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy" data-reveal>
+        <span class="date-stamp mono">
+          <Bi ja="CONNECTION MAP" en="CONNECTION MAP" />
+        </span>
+        <h1>
+          <span class="i18n" data-lang="ja">ケーブルのつながりを、<em class="accent-word">マップ</em>で残す。</span>
+          <span class="i18n" data-lang="en">Keep every cable link<br />on a <em class="accent-word">clear map.</em></span>
+        </h1>
+        <p class="lead">
+          <span class="i18n" data-lang="ja">
+            <strong>PlugMap</strong>
+            は、デバイスとケーブルの接続をマップで整理するスマートフォン向けアプリです。手元だけで使い始め、必要になったらクラウド同期へ切り替えられます。
+          </span>
+          <span class="i18n" data-lang="en">
+            <strong>PlugMap</strong>
+            is a smartphone app for mapping device and cable connections. Start locally, then turn on cloud sync when you need it.
+          </span>
+        </p>
+        <div class="hero-cta">
+          <span class="tag">
+            <Bi ja={app.status.ja} en={app.status.en} />
+          </span>
+          <StoreBadges
+            storeUrl={plugmapReleaseStatus.storeUrl}
+            appStoreUrl={plugmapReleaseStatus.appStoreUrl}
+          />
+        </div>
+      </div>
+
+      <div class="hero-map hover-lift" data-tilt data-reveal aria-hidden="true">
+        <div class="map-head mono">
+          <Bi ja="接続マップ" en="Connection map" />
+        </div>
+        <svg class="map-svg" viewBox="0 0 320 260" role="presentation">
+          <line class="map-cable" x1="78" y1="78" x2="160" y2="130" />
+          <line class="map-cable" x1="242" y1="78" x2="160" y2="130" />
+          <line class="map-cable" x1="160" y1="130" x2="96" y2="204" />
+          <line class="map-cable map-cable-muted" x1="160" y1="130" x2="224" y2="204" />
+
+          <g class="map-node" transform="translate(48 48)">
+            <rect width="60" height="60" rx="12" />
+            <text x="30" y="28" text-anchor="middle">Router</text>
+            <text x="30" y="46" text-anchor="middle" class="map-sub">WAN / LAN</text>
+          </g>
+          <g class="map-node" transform="translate(212 48)">
+            <rect width="60" height="60" rx="12" />
+            <text x="30" y="28" text-anchor="middle">PC</text>
+            <text x="30" y="46" text-anchor="middle" class="map-sub">USB-C</text>
+          </g>
+          <g class="map-node map-node-hub" transform="translate(128 98)">
+            <rect width="64" height="64" rx="14" />
+            <text x="32" y="30" text-anchor="middle">Hub</text>
+            <text x="32" y="48" text-anchor="middle" class="map-sub">4-port</text>
+          </g>
+          <g class="map-node" transform="translate(66 174)">
+            <rect width="60" height="60" rx="12" />
+            <text x="30" y="28" text-anchor="middle">Display</text>
+            <text x="30" y="46" text-anchor="middle" class="map-sub">HDMI</text>
+          </g>
+          <g class="map-node map-node-idle" transform="translate(194 174)">
+            <rect width="60" height="60" rx="12" />
+            <text x="30" y="28" text-anchor="middle">Dock</text>
+            <text x="30" y="46" text-anchor="middle" class="map-sub">idle</text>
+          </g>
+        </svg>
+        <div class="map-legend mono">
+          <span class="map-dot"></span>
+          <Bi ja="接続中" en="Linked" />
+          <span class="map-dot map-dot-muted"></span>
+          <Bi ja="未使用" en="Idle" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <span class="section-number mono">01</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="概要" en="Overview" /></p>
+      <h2 data-reveal>
+        <Bi ja="つなぎ方を、あとから迷わない形に。" en="Capture how things are plugged in." />
+      </h2>
+      <p class="body-text" data-reveal>
+        <Bi
+          ja="デスク周りや機材ラックのケーブルは、一度ほどくと元に戻すのが大変です。PlugMap はデバイス・ケーブル・接続を登録し、マップとして残すことを目指しています。未ログインなら端末内のみ、ログイン時は編集のたびにクラウドへ自動同期します。"
+          en="Once a desk or rack is unplugged, putting it back together is hard. PlugMap aims to record devices, cables, and connections as a map. Stay local while signed out; when signed in, every edit syncs to the cloud."
+        />
+      </p>
+    </div>
+  </section>
+
+  <section id="product">
+    <span class="section-number mono">02</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="できること" en="Features" /></p>
+      <h2 data-reveal>
+        <Bi ja="登録・接続・同期まで、ひと続きに。" en="Register, connect, and sync in one flow." />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="接続の記録に必要な操作を、できるだけ短く保つことを意識しています。"
+          en="Built to keep the steps for recording connections as short as possible."
+        />
+      </p>
+
+      <ul class="feature-grid" data-reveal="stagger">
+        {features.map((f) => (
+          <li class="hover-lift">
+            <span class="mono cell-num">{f.num}</span>
+            <h3><Bi ja={f.title.ja} en={f.title.en} /></h3>
+            <p><Bi ja={f.body.ja} en={f.body.en} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="sync">
+    <span class="section-number mono">03</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="同期" en="Sync" /></p>
+      <h2 data-reveal>
+        <Bi ja="必要なときだけ、クラウドへ。" en="Cloud only when you need it." />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="ホーム右上のアカウントからログインすると、以降の追加・接続・削除が端末保存後にクラウドへ反映されます。"
+          en="Sign in from the account icon on Home, and later adds, connections, and deletes sync to the cloud after the local save."
+        />
+      </p>
+
+      <ul class="sync-list" data-reveal="stagger">
+        {syncPoints.map((item) => (
+          <li class="sync-row">
+            <h3><Bi ja={item.title.ja} en={item.title.en} /></h3>
+            <p><Bi ja={item.body.ja} en={item.body.en} /></p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="sync-delete" data-reveal>
+        <a href="/apps/plugmap/delete-account/">
+          <Bi ja="アカウント削除の手順を見る →" en="How to delete your account →" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section id="screens">
+    <span class="section-number mono">04</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="画面" en="Screens" /></p>
+      <h2 data-reveal>
+        <Bi ja="主な画面" en="Key screens" />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="ホーム・接続マップ・アカウントの画面イメージです。公開に向けて差し替えます。"
+          en="Home, connection map, and account screens. Placeholders until release assets are ready."
+        />
+      </p>
+
+      <div class="draft-grid" data-reveal="stagger">
+        {screenshots.map((s) => (
+          <figure class="draft-card">
+            <div class="draft-frame">
+              <img src={s.src} alt={s.title.ja} loading="lazy" data-shot-img />
+              <div class="draft-placeholder" data-shot-placeholder hidden>
+                <span class="mono">SCREEN</span>
+                <Bi ja="画像準備中" en="Image coming soon" />
+              </div>
+            </div>
+            <figcaption>
+              <strong><Bi ja={s.title.ja} en={s.title.en} /></strong>
+              <Bi ja={s.caption.ja} en={s.caption.en} />
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="devlog">
+    <span class="section-number mono">05</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="開発ログ" en="Dev Log" /></p>
+      <h2 data-reveal>
+        <Bi ja="PlugMap の開発状況" en="PlugMap development status" />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="公開準備や機能追加の履歴です。ストア公開後はここに追記していきます。"
+          en="A timeline of release prep and feature work. Store launches will be added here."
+        />
+      </p>
+
+      <ul class="devlog-list" data-reveal="stagger">
+        {devLog.map((entry) => (
+          <li class="devlog-item">
+            <span class="devlog-date mono">{entry.date}</span>
+            <p class="devlog-title"><Bi ja={entry.title.ja} en={entry.title.en} /></p>
+            <p class="devlog-body"><Bi ja={entry.body.ja} en={entry.body.en} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+
+  <style>
+    .hero {
+      padding-top: clamp(56px, 9vw, 96px);
+      padding-bottom: clamp(24px, 4vw, 40px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 6vw, 72px);
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      margin: 18px 0 20px;
+    }
+    .hero-copy .accent-word {
+      font-size: 1.08em;
+    }
+    .lead {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 46ch;
+    }
+    .lead strong {
+      color: var(--ink);
+    }
+    .hero-cta {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-map {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .map-head {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .map-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .map-cable {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      opacity: 0.85;
+    }
+    .map-cable-muted {
+      stroke: var(--ink-soft);
+      stroke-dasharray: 5 5;
+      opacity: 0.45;
+    }
+    .map-node rect {
+      fill: var(--paper);
+      stroke: var(--line);
+      stroke-width: 1.5;
+    }
+    .map-node-hub rect {
+      stroke: var(--accent);
+      fill: color-mix(in srgb, var(--accent) 10%, var(--paper));
+    }
+    .map-node-idle rect {
+      opacity: 0.72;
+    }
+    .map-node text {
+      fill: var(--ink);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .map-node .map-sub {
+      fill: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+    .map-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .map-dot-muted {
+      background: var(--ink-soft);
+      opacity: 0.5;
+      margin-left: 10px;
+    }
+
+    .body-text {
+      color: var(--ink-soft);
+      max-width: 52ch;
+    }
+    #overview > .wrap,
+    #product > .wrap,
+    #sync > .wrap,
+    #screens > .wrap,
+    #devlog > .wrap {
+      position: relative;
+      z-index: 1;
+    }
+    #overview h2,
+    #product h2,
+    #sync h2,
+    #screens h2,
+    #devlog h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      margin: 10px 0 16px;
+    }
+    .product-lead {
+      margin-bottom: 36px;
+    }
+
+    .feature-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .feature-grid li {
+      background: var(--paper);
+      padding: 28px;
+    }
+    .cell-num {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    .feature-grid h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .feature-grid p {
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .sync-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .sync-row {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sync-row h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+    .sync-row p {
+      margin: 0;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      font-size: 0.95rem;
+    }
+    .sync-delete {
+      margin-top: 24px;
+      font-size: 0.92rem;
+    }
+    .sync-delete a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .draft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 4vw, 32px);
+    }
+    .draft-card {
+      margin: 0;
+    }
+    .draft-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper-raised);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .draft-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .draft-placeholder {
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 24px;
+    }
+    .draft-placeholder .mono {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--status);
+    }
+    .draft-card figcaption {
+      margin-top: 14px;
+      display: grid;
+      gap: 4px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    .draft-card figcaption strong {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .draft-grid {
+        grid-template-columns: 1fr;
+      }
+      .draft-frame {
+        max-height: 360px;
+        max-width: 240px;
+        margin-inline: auto;
+      }
+    }
+  </style>
+
+  <script>
+    function showShotPlaceholder(img) {
+      img.style.display = 'none';
+      const ph = img.parentElement?.querySelector('[data-shot-placeholder]');
+      if (ph) ph.hidden = false;
+    }
+
+    document.querySelectorAll('[data-shot-img]').forEach((img) => {
+      img.addEventListener('error', () => showShotPlaceholder(img));
+      if (img.complete && img.naturalWidth === 0) showShotPlaceholder(img);
+    });
+  </script>
+</Layout>

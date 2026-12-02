@@ -1,0 +1,466 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Bi from '../../../components/Bi.astro';
+
+const supportEmail = 'contact@nokorikastudio.com';
+
+const steps = [
+  {
+    num: '01',
+    title: { ja: 'PlugMap を開く', en: 'Open PlugMap' },
+    body: {
+      ja: 'アカウントを削除したい端末で、PlugMap アプリを起動します。',
+      en: 'Launch PlugMap on the device where you want to delete the account.',
+    },
+  },
+  {
+    num: '02',
+    title: { ja: 'アカウント画面を開く', en: 'Open Account' },
+    body: {
+      ja: 'ホーム画面右上のアカウントアイコンをタップします。',
+      en: 'Tap the account icon in the top-right of Home.',
+    },
+  },
+  {
+    num: '03',
+    title: { ja: 'ログイン状態を確認する', en: 'Confirm you are signed in' },
+    body: {
+      ja: '未ログインの場合は、メール／Google／Apple のいずれかでログインしてから進みます。',
+      en: 'If you are signed out, sign in with email, Google, or Apple first.',
+    },
+  },
+  {
+    num: '04',
+    title: { ja: 'アカウント削除を実行する', en: 'Delete the account' },
+    body: {
+      ja: 'アカウント画面の「アカウントを削除」を選び、確認ダイアログの案内に従って削除を完了します。',
+      en: 'Choose “Delete account” on the Account screen and follow the confirmation prompts to finish.',
+    },
+  },
+];
+
+const afterDelete = [
+  {
+    title: { ja: 'クラウド上のデータ', en: 'Cloud data' },
+    body: {
+      ja: 'アカウント情報と、同期されていたデバイス・ケーブル・接続データは削除対象になります。',
+      en: 'Your account information and synced device, cable, and connection data are deleted.',
+    },
+  },
+  {
+    title: { ja: '端末内のデータ', en: 'On-device data' },
+    body: {
+      ja: '端末内に残っているローカルデータは、アカウント削除だけでは消えません。不要ならアプリのデータを削除するか、アプリをアンインストールしてください。',
+      en: 'Local data on the device is not removed by account deletion alone. Clear the app data or uninstall the app if you no longer need it.',
+    },
+  },
+  {
+    title: { ja: '再登録について', en: 'Signing up again' },
+    body: {
+      ja: '同じメールアドレスや同じソーシャルアカウントで、あとから新規登録し直すことはできます。以前のクラウドデータは復元されません。',
+      en: 'You can sign up again later with the same email or social account. Previous cloud data will not be restored.',
+    },
+  },
+];
+
+const faqs = [
+  {
+    q: { ja: 'ログアウトとアカウント削除の違いは？', en: 'How is logout different from account deletion?' },
+    a: {
+      ja: 'ログアウトはサインアウトするだけで、クラウド上のデータは残ります。アカウント削除は、アカウントとクラウド上の同期データを削除します。',
+      en: 'Logout only signs you out and leaves cloud data in place. Account deletion removes the account and synced cloud data.',
+    },
+  },
+  {
+    q: { ja: 'アプリをアンインストールしただけでは消えますか？', en: 'Does uninstalling the app delete my account?' },
+    a: {
+      ja: 'いいえ。アンインストールで消えるのは主に端末内のデータです。クラウド上のアカウントを消すには、上記のアカウント削除手順が必要です。',
+      en: 'No. Uninstalling mainly removes on-device data. To remove the cloud account, use the account deletion steps above.',
+    },
+  },
+  {
+    q: { ja: 'アプリ内から削除できないときは？', en: 'What if I cannot delete from the app?' },
+    a: {
+      ja: 'ログインできない・削除ボタンが見つからないなどの場合は、下記のサポート窓口へご連絡ください。登録に使ったメールアドレス（またはサインイン方法）を添えていただけると対応がスムーズです。',
+      en: 'If you cannot sign in or cannot find the delete option, contact support below. Including the email or sign-in method used for the account helps us respond faster.',
+    },
+  },
+];
+---
+<Layout
+  title="アカウント削除｜PlugMap｜Nokorika Studio"
+  titleEn="Delete Account｜PlugMap｜Nokorika Studio"
+  description="PlugMap のアカウント削除手順と、困ったときの連絡先のご案内です。"
+  descriptionEn="How to delete your PlugMap account, and how to contact us if you get stuck."
+>
+  <Header slot="header" />
+
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <div data-reveal>
+        <p class="eyebrow"><Bi ja="PlugMap" en="PlugMap" /></p>
+        <h1><Bi ja="アカウント削除について" en="Delete your account" /></h1>
+        <p class="body-text">
+          <Bi
+            ja="PlugMap のアカウントとクラウド同期データを削除する手順です。アプリ内からご自身で削除できます。うまくいかない場合は、このページ下部の連絡先までご連絡ください。"
+            en="These steps delete your PlugMap account and synced cloud data. You can do this yourself in the app. If something goes wrong, use the contact details at the bottom of this page."
+          />
+        </p>
+        <p class="route-note">
+          <a href="/apps/plugmap/"><Bi ja="PlugMap の紹介へ →" en="Back to PlugMap →" /></a>
+        </p>
+      </div>
+
+      <aside class="note-card" data-reveal>
+        <p class="note-label mono"><Bi ja="注意" en="Note" /></p>
+        <p>
+          <Bi
+            ja="アカウント削除は取り消せません。クラウド上の同期データは復元できません。"
+            en="Account deletion cannot be undone. Synced cloud data cannot be restored."
+          />
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="steps">
+    <span class="section-number mono">01</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="手順" en="Steps" /></p>
+      <h2 data-reveal>
+        <Bi ja="アプリ内での削除方法" en="How to delete in the app" />
+      </h2>
+      <p class="body-text lead" data-reveal>
+        <Bi
+          ja="ログイン済みの状態で、次の順に進めてください。"
+          en="While signed in, follow these steps."
+        />
+      </p>
+
+      <ol class="step-list" data-reveal="stagger">
+        {steps.map((step) => (
+          <li class="step-row">
+            <span class="mono step-num">{step.num}</span>
+            <div>
+              <h3><Bi ja={step.title.ja} en={step.title.en} /></h3>
+              <p><Bi ja={step.body.ja} en={step.body.en} /></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="after">
+    <span class="section-number mono">02</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="削除後" en="After deletion" /></p>
+      <h2 data-reveal>
+        <Bi ja="何が消えて、何が残るか" en="What is removed, and what remains" />
+      </h2>
+
+      <ul class="after-list" data-reveal="stagger">
+        {afterDelete.map((item) => (
+          <li class="after-row">
+            <h3><Bi ja={item.title.ja} en={item.title.en} /></h3>
+            <p><Bi ja={item.body.ja} en={item.body.en} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <span class="section-number mono">03</span>
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 data-reveal>
+        <Bi ja="よくある質問" en="Frequently asked questions" />
+      </h2>
+
+      <ul class="faq-list" data-reveal="stagger">
+        {faqs.map((item) => (
+          <li>
+            <p class="q"><span class="mono mark">Q</span><Bi ja={item.q.ja} en={item.q.en} /></p>
+            <p class="a"><span class="mono mark">A</span><span><Bi ja={item.a.ja} en={item.a.en} /></span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <span class="section-number mono">04</span>
+    <div class="wrap contact-grid">
+      <div data-reveal>
+        <p class="eyebrow"><Bi ja="困ったとき" en="Need help?" /></p>
+        <h2><Bi ja="サポート窓口" en="Support contact" /></h2>
+        <p class="body-text">
+          <Bi
+            ja="アプリ内から削除できない、ログインできないなどお困りのときは、次のメールへご連絡ください。件名に「PlugMap アカウント削除」と書いていただけると助かります。"
+            en="If you cannot delete from the app or cannot sign in, email us below. Please include “PlugMap account deletion” in the subject line."
+          />
+        </p>
+        <ul class="help-tips">
+          <li>
+            <Bi
+              ja="登録に使ったメールアドレス、または Google / Apple でサインインしていること"
+              en="The email used to register, or that you signed in with Google / Apple"
+            />
+          </li>
+          <li>
+            <Bi
+              ja="端末の種類と OS バージョン（わかる範囲で）"
+              en="Device type and OS version, if known"
+            />
+          </li>
+          <li>
+            <Bi
+              ja="表示されたエラーメッセージ（あれば）"
+              en="Any error message you saw"
+            />
+          </li>
+        </ul>
+      </div>
+
+      <div class="card hover-lift" data-reveal>
+        <dl>
+          <div class="row">
+            <dt class="mono">Email</dt>
+            <dd>
+              <a href={`mailto:${supportEmail}?subject=${encodeURIComponent('PlugMap アカウント削除')}`}>
+                {supportEmail}
+              </a>
+            </dd>
+          </div>
+          <div class="row">
+            <dt class="mono"><Bi ja="対応時間" en="Hours" /></dt>
+            <dd>
+              <Bi
+                ja="平日 10:00–18:00（土日祝を除く）"
+                en="Weekdays 10:00–18:00 (JST), excluding holidays"
+              />
+            </dd>
+          </div>
+          <div class="row">
+            <dt class="mono"><Bi ja="関連" en="Related" /></dt>
+            <dd>
+              <a href="/privacy/"><Bi ja="プライバシーポリシー" en="Privacy Policy" /></a>
+              <span class="sep" aria-hidden="true">·</span>
+              <a href="/support/"><Bi ja="サポート / FAQ" en="Support / FAQ" /></a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+
+  <style>
+    .intro {
+      padding-top: clamp(56px, 9vw, 88px);
+      padding-bottom: clamp(8px, 2vw, 16px);
+    }
+    .intro-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 5vw, 56px);
+      align-items: start;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.3rem);
+      margin: 10px 0 16px;
+    }
+    h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      margin: 10px 0 16px;
+    }
+    .body-text {
+      color: var(--ink-soft);
+      max-width: 48ch;
+    }
+    .lead {
+      margin-bottom: 28px;
+    }
+    .route-note {
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+    .route-note a {
+      color: var(--ink);
+      text-underline-offset: 3px;
+    }
+
+    .note-card {
+      background: var(--status-bg);
+      color: var(--status);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+    .note-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .note-card p:last-child {
+      margin: 0;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    #steps > .wrap,
+    #after > .wrap,
+    #faq > .wrap,
+    #contact > .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-list,
+    .after-list,
+    .faq-list,
+    .help-tips {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .step-list,
+    .after-list,
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+    .step-row,
+    .after-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .after-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .step-num {
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      padding-top: 4px;
+    }
+    .step-row h3,
+    .after-row h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+    .step-row p,
+    .after-row p {
+      margin: 0;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      font-size: 0.95rem;
+    }
+
+    .faq-list li {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .q,
+    .a {
+      display: flex;
+      gap: 12px;
+      margin: 0;
+      line-height: 1.8;
+    }
+    .q {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .a {
+      color: var(--ink-soft);
+    }
+    .mark {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      background: var(--status-bg);
+      color: var(--status);
+    }
+    .q .mark {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .help-tips {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .help-tips li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      max-width: 48ch;
+    }
+    .help-tips li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+    dt {
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+    }
+    dd {
+      margin: 0;
+    }
+    dd a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .sep {
+      margin: 0 8px;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 760px) {
+      .intro-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-row {
+        grid-template-columns: 40px 1fr;
+      }
+    }
+  </style>
+</Layout>

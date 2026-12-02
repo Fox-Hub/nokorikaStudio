@@ -30,6 +30,10 @@ const sections = [
         ja: 'カレンダー内で作成された予定データ（端末内に保存されます。クラウド同期機能を提供する場合は別途保存先を明記します）',
         en: 'Event data created within the calendar (stored on your device; if cloud sync is offered, the storage location will be described separately)',
       },
+      {
+        ja: 'PlugMap におけるアカウント情報（メールアドレス等）および、ログイン時に同期されるデバイス・ケーブル・接続データ',
+        en: 'Account information for PlugMap (such as email address) and, when signed in, synced device, cable, and connection data',
+      },
     ],
   },
   {
@@ -56,6 +60,10 @@ const sections = [
       {
         ja: '現時点では、アクセス解析ツール等の外部サービスは利用していません。今後導入する場合は、本項目にサービス名と収集する情報の範囲を追記します。',
         en: 'We do not currently use external services such as analytics tools. If we introduce any in the future, we will update this section with the service name and the scope of data collected.',
+      },
+      {
+        ja: 'PlugMap のアカウント認証およびクラウド同期には、Supabase（認証・データベース）を利用します。ログイン時に限り、アカウント情報および同期対象データが同サービス上に保存されます。Google / Apple でサインインする場合、各プロバイダの認証処理を経由します。',
+        en: 'PlugMap uses Supabase (authentication and database) for account sign-in and cloud sync. Only when you are signed in are account details and synced data stored with that service. Signing in with Google or Apple goes through those providers’ authentication flows.',
       },
       {
         ja: 'KoeCare の有料機能（サブスクリプション等）の課金は、各ストア経由で行われます。\n- Android: Google Play\n- iOS: App Store\n購入処理は Google または Apple が行い、当方がクレジットカード番号等の決済情報を取得・保存することはありません。',
@@ -108,11 +116,46 @@ const sections = [
     ],
   },
   {
-    title: { ja: '7. データの保管・削除', en: '7. Data Storage and Deletion' },
+    title: { ja: '7. PlugMapについて', en: '7. About PlugMap' },
     body: [
       {
-        ja: '端末内に保存された予定データ（ノコリカ）、ならびに計測履歴・設定（KoeCare）は、アプリをアンインストールすることで削除されます。クラウド上にデータを保存する機能を提供する場合は、保管期間および削除方法について別途この項目に追記します。',
-        en: 'Event data stored on your device (Nokorika), as well as measurement history and settings (KoeCare), are deleted when the app is uninstalled. If a cloud storage feature is offered, retention periods and deletion methods will be added here.',
+        ja: '接続マップアプリ「PlugMap」における利用者情報の取り扱いは、次のとおりです。',
+        en: 'For the connection map app “PlugMap,” we handle user information as follows.',
+      },
+    ],
+    list: [
+      {
+        ja: '未ログイン時は、デバイス・ケーブル・接続データは端末内（JSON）のみに保存され、クラウドへ送信しません',
+        en: 'While signed out, device, cable, and connection data stay in on-device JSON and are not sent to the cloud',
+      },
+      {
+        ja: 'ログイン時は、編集のたびに端末保存後、クラウドへ自動同期します（last-write-wins）',
+        en: 'While signed in, each edit is saved locally and then automatically synced to the cloud (last-write-wins)',
+      },
+      {
+        ja: '認証にはメール／パスワード、ならびに Google / Apple サインインを利用できます',
+        en: 'You can authenticate with email/password, or with Google / Apple sign-in',
+      },
+      {
+        ja: 'ログアウトしても端末内データは残ります。クラウド側のデータも、ログアウトだけでは削除されません',
+        en: 'Logging out keeps on-device data. Cloud data is not deleted by logout alone',
+      },
+      {
+        ja: 'アカウントの自己削除機能（アプリ内）を利用した場合、クラウド上の同期データおよびアカウント関連情報が削除対象となります。手順は /apps/plugmap/delete-account/ を参照してください',
+        en: 'If you use the in-app account self-deletion feature, synced cloud data and account-related information are subject to deletion. See /apps/plugmap/delete-account/ for steps',
+      },
+    ],
+  },
+  {
+    title: { ja: '8. データの保管・削除', en: '8. Data Storage and Deletion' },
+    body: [
+      {
+        ja: '端末内に保存された予定データ（ノコリカ）、計測履歴・設定（KoeCare）、ならびに未ログイン時の PlugMap データは、アプリをアンインストールすることで削除されます。',
+        en: 'Event data stored on your device (Nokorika), measurement history and settings (KoeCare), and PlugMap data while signed out are deleted when the app is uninstalled.',
+      },
+      {
+        ja: 'PlugMap のクラウド同期データは、ログイン中にクラウド上へ保存されます。アカウント削除（手順: /apps/plugmap/delete-account/）またはサポート窓口への削除依頼により、クラウド上のデータの削除に対応します。',
+        en: 'PlugMap cloud-synced data is stored in the cloud while you are signed in. Cloud data can be deleted via account deletion (steps: /apps/plugmap/delete-account/) or by contacting support.',
       },
       {
         ja: '取得した情報の開示・訂正・削除等をご希望の場合は、下記のお問い合わせ窓口までご連絡ください。',
@@ -121,7 +164,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '8. お問い合わせ窓口', en: '8. Contact' },
+    title: { ja: '9. お問い合わせ窓口', en: '9. Contact' },
     body: [{ ja: 'Nokorika Studio', en: 'Nokorika Studio' }],
     list: [
       { ja: 'メールアドレス: contact@nokorikastudio.com', en: 'Email: contact@nokorikastudio.com' },
@@ -129,7 +172,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '9. プライバシーポリシーの変更について', en: '9. Changes to This Policy' },
+    title: { ja: '10. プライバシーポリシーの変更について', en: '10. Changes to This Policy' },
     body: [
       {
         ja: '本ポリシーの内容は、法令の変更やサービス内容の変更に伴い、予告なく改定することがあります。改定後の内容は、本ページに掲載した時点から効力を生じるものとします。',
@@ -142,8 +185,8 @@ const sections = [
 <Layout
   title="プライバシーポリシー｜Nokorika Studio"
   titleEn="Privacy Policy｜Nokorika Studio"
-  description="Nokorika Studioが提供するアプリ（ノコリカ・KoeCare等）のプライバシーポリシーです。"
-  descriptionEn="Privacy policy for apps by Nokorika Studio, including Nokorika and KoeCare."
+  description="Nokorika Studioが提供するアプリ（ノコリカ・KoeCare・PlugMap等）のプライバシーポリシーです。"
+  descriptionEn="Privacy policy for apps by Nokorika Studio, including Nokorika, KoeCare, and PlugMap."
 >
   <Header slot="header" />
 
@@ -177,7 +220,7 @@ const sections = [
       </div>
 
       <p class="date mono">
-        <Bi ja="制定日: 2026年07月01日 / 改定日: 2026年11月14日" en="Effective: 2026-07-01 / Updated: 2026-11-14" />
+        <Bi ja="制定日: 2026年07月01日 / 改定日: 2026年12月02日" en="Effective: 2026-07-01 / Updated: 2026-12-02" />
       </p>
     </div>
   </section>

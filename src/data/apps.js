@@ -1,4 +1,8 @@
-import { releaseStatus as nokorikaStatus, koecareReleaseStatus } from './status.js';
+import {
+  releaseStatus as nokorikaStatus,
+  koecareReleaseStatus,
+  plugmapReleaseStatus,
+} from './status.js';
 
 // ホームのアプリ一覧などで使うカタログ。
 // 個別ページの詳細コピーは各 apps/*.astro 側に置く。
@@ -38,6 +42,24 @@ export const apps = [
       en: koecareReleaseStatus.en,
       storeUrl: koecareReleaseStatus.storeUrl,
       appStoreUrl: koecareReleaseStatus.appStoreUrl,
+    },
+  },
+  {
+    id: 'plugmap',
+    href: '/apps/plugmap/',
+    name: 'PlugMap',
+    nameJa: 'PlugMap',
+    category: { ja: '接続マップ', en: 'Connection map' },
+    summary: {
+      ja: 'ケーブルとデバイスの接続をマップで整理。端末内保存に加え、ログイン時はクラウドへ自動同期。',
+      en: 'Map cable and device connections. Local storage by default, with automatic cloud sync when signed in.',
+    },
+    status: {
+      stage: plugmapReleaseStatus.stage,
+      ja: plugmapReleaseStatus.ja,
+      en: plugmapReleaseStatus.en,
+      storeUrl: plugmapReleaseStatus.storeUrl,
+      appStoreUrl: plugmapReleaseStatus.appStoreUrl,
     },
   },
 ];

@@ -20,6 +20,19 @@ const facts = [
 
 const updates = [
   {
+    date: '2026.12',
+    title: {
+      ja: 'PlugMap の紹介ページを公開',
+      en: 'PlugMap product page is live',
+    },
+    body: {
+      ja: 'ケーブルとデバイスの接続をマップで管理するアプリ PlugMap の紹介ページを公開しました。',
+      en: 'We’ve published a product page for PlugMap, an app that maps cable and device connections.',
+    },
+    href: '/apps/plugmap/',
+    external: false,
+  },
+  {
     date: '2026.11',
     title: {
       ja: 'KoeCare を App Store で公開',
@@ -66,8 +79,8 @@ const recentUpdates = updates.slice(0, 3);
 <Layout
   title="Nokorika Studio | スマートフォンアプリ開発"
   titleEn="Nokorika Studio | Smartphone App Development"
-  description="Nokorika Studio はスマートフォン向けアプリの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare、営業日計算ツールなどを手がけています。"
-  descriptionEn="Nokorika Studio plans and develops smartphone apps, including Nokorika, KoeCare, and a free business day calculator."
+  description="Nokorika Studio はスマートフォン向けアプリの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare、接続マップ PlugMap、営業日計算ツールなどを手がけています。"
+  descriptionEn="Nokorika Studio plans and develops smartphone apps, including Nokorika, KoeCare, PlugMap, and a free business day calculator."
 >
   <Header slot="header" />
 
@@ -235,8 +248,8 @@ const recentUpdates = updates.slice(0, 3);
         <h2><Bi ja="毎日使うアプリを、一人で作る。" en="Building everyday apps, solo." /></h2>
         <p class="body-text">
           <Bi
-            ja="私たちは、スマートフォン向けアプリケーションの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare を Google Play・App Store で公開しています。"
-            en="We’re a studio that plans and develops smartphone apps. Nokorika and KoeCare, our noise meter, are live on Google Play and the App Store."
+            ja="私たちは、スマートフォン向けアプリケーションの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare を Google Play・App Store で公開し、接続マップ PlugMap も開発しています。"
+            en="We’re a studio that plans and develops smartphone apps. Nokorika and KoeCare are live on Google Play and the App Store, and we’re also building PlugMap, a connection map app."
           />
         </p>
         <p class="signature">
