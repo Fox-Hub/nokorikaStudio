@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Bi from '../../components/Bi.astro';
+---
+<Layout
+  title="メール認証が完了しました"
+  titleEn="Email verified"
+  description="メールアドレスの認証が完了しました。このページは閉じて問題ありません。"
+  descriptionEn="Your email address has been verified. You can close this page."
+  noIndex={true}
+>
+  <section class="auth-done">
+    <div class="panel">
+      <h1>
+        <Bi ja="メール認証が完了しました" en="Email verified" />
+      </h1>
+      <p class="lead">
+        <Bi
+          ja="アプリに戻って操作を続けてください。"
+          en="Return to the app to continue."
+        />
+        <br />
+        <Bi
+          ja="このページは閉じて大丈夫です。"
+          en="You can close this page."
+        />
+      </p>
+    </div>
+  </section>
+
+  <style>
+    .auth-done {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      box-sizing: border-box;
+    }
+    .panel {
+      max-width: 28rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(1.45rem, 5vw, 1.85rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .lead {
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+  </style>
+</Layout>

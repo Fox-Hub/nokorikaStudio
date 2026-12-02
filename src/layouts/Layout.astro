@@ -6,6 +6,8 @@ interface Props {
   titleEn: string;
   description?: string;
   descriptionEn?: string;
+  /** 検索結果に載せないページ用（認証完了など） */
+  noIndex?: boolean;
 }
 
 const {
@@ -13,6 +15,7 @@ const {
   titleEn,
   description = 'Nokorika Studio はスマートフォン向けアプリの企画・開発を行う事業者です。',
   descriptionEn = 'Nokorika Studio plans and develops smartphone applications.',
+  noIndex = false,
 } = Astro.props;
 
 // Cloudflare Pages の実配信（末尾スラッシュ付き）に合わせて canonical を揃える
@@ -32,6 +35,7 @@ const canonicalURL = `${siteOrigin}${withSlash === '//' ? '/' : withSlash}`;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#FF6B3D" />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
     <meta name="description" content={description} data-ja={description} data-en={descriptionEn} />
     <meta property="og:type" content="website" />
