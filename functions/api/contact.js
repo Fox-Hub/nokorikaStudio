@@ -1,7 +1,3 @@
-/**
- * Cloudflare Pages Advanced Mode worker.
- * Placed in public/ so Astro copies it into dist/ on build.
- */
 const MAX_NAME = 100;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 5000;
@@ -24,10 +20,8 @@ function asTrimmedString(value, max) {
   return trimmed;
 }
 
-async function handleContact(request, env) {
-  if (request.method !== 'POST') {
-    return json({ ok: false, error: 'method' }, 405);
-  }
+export async function onRequestPost(context) {
+  const { request, env } = context;
 
   let body;
   try {
@@ -84,17 +78,3 @@ async function handleContact(request, env) {
 
   return json({ ok: true });
 }
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname.replace(/\/$/, '') || '/';
-
-    if (path === '/api/contact') {
-      return handleContact(request, env);
-    }
-
-    // Serve static assets for everything else.
-    return env.ASSETS.fetch(request);
-  },
-};
