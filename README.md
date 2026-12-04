@@ -11,9 +11,11 @@ src/
   components/Footer.astro   フッター
   pages/
     index.astro              トップ（事業概要 / サービス紹介）
-    contact.astro             お問い合わせ
+    contact.astro             お問い合わせ（フォーム）
     tokushoho.astro           特定商取引法に基づく表記
   styles/global.css          デザイントークン（色・タイポグラフィ）
+functions/
+  api/contact.ts             お問い合わせ送信（Resend）
 public/
   favicon.svg
 ```
@@ -64,7 +66,7 @@ npm run build
 4. デプロイ後、発行された `*.pages.dev` のURLで公開されます
 5. 独自ドメインを使う場合は Pages プロジェクトの **Custom domains** から追加します
 
-`wrangler.toml` は静的サイトのみであれば不要です（Cloudflare Functions を使う場合のみ追加してください）。
+`wrangler.toml` は必須ではありません。お問い合わせフォーム用の Pages Functions はリポジトリ直下の `functions/` に置いてあり、Pages デプロイ時に自動で含まれます。
 
 CLIから直接デプロイしたい場合は以下でも可能です。
 
@@ -72,6 +74,20 @@ CLIから直接デプロイしたい場合は以下でも可能です。
 npm install -g wrangler
 npm run build
 wrangler pages deploy dist --project-name=calendar-app-site
+```
+
+### お問い合わせフォーム（Resend）
+
+`/contact/` のフォームは `functions/api/contact.ts` が受け取り、Resend 経由で `contact@nokorikastudio.com` にメールします。
+
+1. [Resend](https://resend.com) でアカウントを作成し、`nokorikastudio.com` を Domains に追加して DNS レコードを検証する
+2. API キーを発行する（送信元は `noreply@nokorikastudio.com` を使用）
+3. Cloudflare Pages プロジェクトの **Settings → Environment variables** に `RESEND_API_KEY` を Secret として設定し、再デプロイする
+4. ローカルで API を試す場合は `.dev.vars.example` を `.dev.vars` にコピーしてキーを入れたうえで:
+
+```bash
+npm run build
+npx wrangler pages dev dist
 ```
 
 ## 5. デザインについて

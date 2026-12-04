@@ -19,13 +19,64 @@ import Bi from '../components/Bi.astro';
         <h1><Bi ja="お問い合わせ" en="Contact" /></h1>
         <p class="body-text">
           <Bi
-            ja="事業に関するご連絡は、以下のメールアドレスまでお願いします。アプリの使い方・不具合・機能要望は、先にサポート / FAQ をご確認ください。"
-            en="business inquiries, email us below. For app usage, bugs, or feature requests, check Support / FAQ first."
+            ja="事業に関するご連絡は、下のフォームまたはメールアドレスまでお願いします。アプリの使い方・不具合・機能要望は、先にサポート / FAQ をご確認ください。"
+            en="For business inquiries, use the form below or email us. For app usage, bugs, or feature requests, check Support / FAQ first."
           />
         </p>
         <p class="route-note">
           <a href="/support/"><Bi ja="サポート / FAQ を見る →" en="View Support / FAQ →" /></a>
         </p>
+
+        <form class="contact-form" id="contact-form" novalidate data-reveal>
+          <div class="field">
+            <label for="contact-name"><Bi ja="お名前" en="Name" /></label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="contact-email"><Bi ja="メールアドレス" en="Email" /></label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="contact-message"><Bi ja="メッセージ" en="Message" /></label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="6"
+              maxlength="5000"
+              required
+            ></textarea>
+          </div>
+          <!-- Honeypot: leave empty -->
+          <div class="hp" aria-hidden="true">
+            <label for="contact-company">Company</label>
+            <input
+              id="contact-company"
+              name="company"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          <button class="submit-btn" type="submit" id="contact-submit">
+            <span class="label-idle"><Bi ja="送信する" en="Send message" /></span>
+            <span class="label-busy" hidden><Bi ja="送信中…" en="Sending…" /></span>
+          </button>
+        </form>
       </div>
 
       <div class="card hover-lift" data-reveal>
@@ -45,9 +96,100 @@ import Bi from '../components/Bi.astro';
 
   <Footer slot="footer" />
 
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const statusEl = document.getElementById('contact-status');
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+    const idleLabel = submitBtn?.querySelector('.label-idle') as HTMLElement | null;
+    const busyLabel = submitBtn?.querySelector('.label-busy') as HTMLElement | null;
+
+    const messages = {
+      success: {
+        ja: '送信しました。内容を確認のうえご連絡します。',
+        en: 'Message sent. We will get back to you soon.',
+      },
+      validation: {
+        ja: '入力内容を確認してください。',
+        en: 'Please check your entries.',
+      },
+      error: {
+        ja: '送信に失敗しました。時間をおいて再度お試しください。',
+        en: 'Could not send. Please try again later.',
+      },
+    } as const;
+
+    function currentLang(): 'ja' | 'en' {
+      const lang = document.documentElement.getAttribute('data-lang');
+      return lang === 'en' ? 'en' : 'ja';
+    }
+
+    function setStatus(kind: 'success' | 'validation' | 'error' | null) {
+      if (!statusEl) return;
+      if (!kind) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+        statusEl.className = 'form-status';
+        return;
+      }
+      statusEl.hidden = false;
+      statusEl.textContent = messages[kind][currentLang()];
+      statusEl.className = `form-status is-${kind === 'success' ? 'ok' : 'err'}`;
+    }
+
+    function setBusy(busy: boolean) {
+      if (!submitBtn || !idleLabel || !busyLabel) return;
+      submitBtn.disabled = busy;
+      idleLabel.hidden = busy;
+      busyLabel.hidden = !busy;
+    }
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form) return;
+
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+      const company = String(data.get('company') ?? '').trim();
+
+      if (!name || !email || !message || !form.checkValidity()) {
+        setStatus('validation');
+        form.reportValidity();
+        return;
+      }
+
+      setBusy(true);
+      setStatus(null);
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message, company }),
+        });
+        const payload = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+
+        if (res.ok && payload?.ok) {
+          form.reset();
+          setStatus('success');
+        } else if (res.status === 400) {
+          setStatus('validation');
+        } else {
+          setStatus('error');
+        }
+      } catch {
+        setStatus('error');
+      } finally {
+        setBusy(false);
+      }
+    });
+  </script>
+
   <style>
     .contact {
       padding-top: clamp(56px, 9vw, 88px);
+      padding-bottom: clamp(48px, 8vw, 80px);
     }
     .contact-grid {
       display: grid;
@@ -70,6 +212,80 @@ import Bi from '../components/Bi.astro';
     .route-note a {
       color: var(--ink);
       text-underline-offset: 3px;
+    }
+    .contact-form {
+      margin-top: 28px;
+      display: grid;
+      gap: 16px;
+      max-width: 36rem;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper-raised);
+      color: var(--ink);
+      font: inherit;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease;
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .submit-btn {
+      justify-self: start;
+      min-height: 48px;
+      padding: 0 22px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .form-status {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .form-status.is-ok {
+      color: var(--ink);
+    }
+    .form-status.is-err {
+      color: #b42318;
+    }
+    :root[data-theme='dark'] .form-status.is-err {
+      color: #f97066;
     }
     .card {
       background: var(--paper-raised);
@@ -98,14 +314,12 @@ import Bi from '../components/Bi.astro';
       color: var(--accent);
       text-decoration: underline;
     }
-    .note {
-      margin-top: 18px;
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-    }
     @media (max-width: 720px) {
       .contact-grid {
         grid-template-columns: 1fr;
+      }
+      .submit-btn {
+        width: 100%;
       }
     }
   </style>
