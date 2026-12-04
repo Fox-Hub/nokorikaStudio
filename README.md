@@ -14,8 +14,9 @@ src/
     contact.astro             お問い合わせ（フォーム）
     tokushoho.astro           特定商取引法に基づく表記
   styles/global.css          デザイントークン（色・タイポグラフィ）
-functions/
-  api/contact.js             お問い合わせ送信（Pages Functions + Resend）
+workers/
+  site.js                    お問い合わせ API（Workers + Resend）
+wrangler.toml                Cloudflare Workers / Assets 設定
 public/
   favicon.svg
 ```
@@ -66,7 +67,7 @@ npm run build
 4. デプロイ後、発行された `*.pages.dev` のURLで公開されます
 5. 独自ドメインを使う場合は Pages プロジェクトの **Custom domains** から追加します
 
-お問い合わせ API はリポジトリ直下の `functions/api/contact.js`（Cloudflare Pages Functions）で動きます。Git 連携のビルドで自動的に含まれます。`wrangler pages deploy dist` だけだと Functions が落ちることがあるので、本番は Git デプロイを使うのが確実です。
+このサイトは Cloudflare **Workers + 静的アセット** で公開しています。お問い合わせ API は `workers/site.js`（`wrangler.toml` の `main`）で処理します。Pages の `functions/` 方式は使いません。
 
 ### お問い合わせフォーム（Resend）
 
@@ -74,13 +75,19 @@ npm run build
 
 1. [Resend](https://resend.com) でアカウントを作成し、`nokorikastudio.com` を Domains に追加して DNS レコードを検証する
 2. API キーを発行する（送信元は `noreply@nokorikastudio.com` を使用）
-3. Cloudflare Pages プロジェクトの **Settings → Variables and Secrets** に `RESEND_API_KEY` を Secret として設定する
-4. `main` への push 後、**デプロイ** で該当 Git ビルドが成功し、それがアクティブか確認する
-5. ローカルで API を試す場合は `.dev.vars.example` を `.dev.vars` にコピーしてキーを入れたうえで:
+3. Cloudflare の **Settings → Variables and Secrets** に `RESEND_API_KEY` を Secret として設定する
+4. デプロイ（推奨）:
 
 ```bash
 npm run build
-npx wrangler pages dev dist
+npx wrangler deploy
+```
+
+5. ローカル確認は `.dev.vars.example` を `.dev.vars` にコピーしてキーを入れたうえで:
+
+```bash
+npm run build
+npx wrangler dev
 ```
 
 ## 5. デザインについて
