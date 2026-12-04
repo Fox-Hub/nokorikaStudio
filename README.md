@@ -14,9 +14,8 @@ src/
     contact.astro             お問い合わせ（フォーム）
     tokushoho.astro           特定商取引法に基づく表記
   styles/global.css          デザイントークン（色・タイポグラフィ）
-functions/
-  api/contact.ts             お問い合わせ送信（Resend）
 public/
+  _worker.js                 お問い合わせ送信（Cloudflare Advanced Mode + Resend）
   favicon.svg
 ```
 
@@ -66,23 +65,23 @@ npm run build
 4. デプロイ後、発行された `*.pages.dev` のURLで公開されます
 5. 独自ドメインを使う場合は Pages プロジェクトの **Custom domains** から追加します
 
-`wrangler.toml` は必須ではありません。お問い合わせフォーム用の Pages Functions はリポジトリ直下の `functions/` に置いてあり、Pages デプロイ時に自動で含まれます。
+お問い合わせ API は `public/_worker.js`（ビルド後は `dist/_worker.js`）の Cloudflare Pages Advanced Mode で動きます。`wrangler.toml` の `pages_build_output_dir` は `dist` です。
 
 CLIから直接デプロイしたい場合は以下でも可能です。
 
 ```bash
 npm install -g wrangler
 npm run build
-wrangler pages deploy dist --project-name=calendar-app-site
+wrangler pages deploy dist --project-name=nokorikastudio
 ```
 
 ### お問い合わせフォーム（Resend）
 
-`/contact/` のフォームは `functions/api/contact.ts` が受け取り、Resend 経由で `contact@nokorikastudio.com` にメールします。
+`/contact/` のフォームは `/api/contact`（`public/_worker.js`）が受け取り、Resend 経由で `contact@nokorikastudio.com` にメールします。
 
 1. [Resend](https://resend.com) でアカウントを作成し、`nokorikastudio.com` を Domains に追加して DNS レコードを検証する
 2. API キーを発行する（送信元は `noreply@nokorikastudio.com` を使用）
-3. Cloudflare Pages プロジェクトの **Settings → Environment variables** に `RESEND_API_KEY` を Secret として設定し、再デプロイする
+3. Cloudflare Pages プロジェクトの **Settings → Variables and Secrets** に `RESEND_API_KEY` を Secret として設定し、再デプロイする
 4. ローカルで API を試す場合は `.dev.vars.example` を `.dev.vars` にコピーしてキーを入れたうえで:
 
 ```bash

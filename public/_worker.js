@@ -1,21 +1,13 @@
-type Env = {
-  RESEND_API_KEY: string;
-};
-
-type ContactBody = {
-  name?: unknown;
-  email?: unknown;
-  message?: unknown;
-  company?: unknown;
-};
-
+/**
+ * Cloudflare Pages Advanced Mode worker.
+ * Placed in public/ so Astro copies it into dist/ on build.
+ */
 const MAX_NAME = 100;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 5000;
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function json(data: Record<string, unknown>, status = 200): Response {
+function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -25,22 +17,21 @@ function json(data: Record<string, unknown>, status = 200): Response {
   });
 }
 
-function asTrimmedString(value: unknown, max: number): string | null {
+function asTrimmedString(value, max) {
   if (typeof value !== 'string') return null;
   const trimmed = value.trim();
   if (!trimmed || trimmed.length > max) return null;
   return trimmed;
 }
 
-export async function onRequestPost(context: {
-  request: Request;
-  env: Env;
-}): Promise<Response> {
-  const { request, env } = context;
+async function handleContact(request, env) {
+  if (request.method !== 'POST') {
+    return json({ ok: false, error: 'method' }, 405);
+  }
 
-  let body: ContactBody;
+  let body;
   try {
-    body = (await request.json()) as ContactBody;
+    body = await request.json();
   } catch {
     return json({ ok: false, error: 'invalid_json' }, 400);
   }
@@ -93,3 +84,17 @@ export async function onRequestPost(context: {
 
   return json({ ok: true });
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/$/, '') || '/';
+
+    if (path === '/api/contact') {
+      return handleContact(request, env);
+    }
+
+    // Serve static assets for everything else.
+    return env.ASSETS.fetch(request);
+  },
+};
