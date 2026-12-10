@@ -51,8 +51,8 @@ export const apps = [
     nameJa: 'PlugMap',
     category: { ja: '接続マップ', en: 'Connection map' },
     summary: {
-      ja: 'ケーブルとデバイスの接続をマップで整理。端末内保存に加え、ログイン時はクラウドへ自動同期。',
-      en: 'Map cable and device connections. Local storage by default, with automatic cloud sync when signed in.',
+      ja: 'ケーブルとデバイスの接続をマップで整理。端末内保存に加え、ログイン時はクラウドへ自動同期。Google Play・App Store で公開中。',
+      en: 'Map cable and device connections. Local storage by default, with automatic cloud sync when signed in. Available on Google Play and the App Store.',
     },
     status: {
       stage: plugmapReleaseStatus.stage,

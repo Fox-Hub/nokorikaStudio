@@ -32,13 +32,44 @@ const sections = [
         en: 'KoeCare: a noise meter app for measuring and understanding everyday sound levels (may include a paid subscription)',
       },
       {
+        ja: 'PlugMap：ケーブルとデバイスの接続をマップで整理するアプリ（任意のアカウント登録およびクラウド同期を含む場合があります）',
+        en: 'PlugMap: an app for mapping cable and device connections (may include optional account registration and cloud sync)',
+      },
+      {
         ja: '当サイト（nokorikastudio.com）および営業日計算などのブラウザ向け無料ツール',
         en: 'This website (nokorikastudio.com) and browser-based free tools such as the business day calculator',
       },
     ],
   },
   {
-    title: { ja: '3. 利用条件', en: '3. Conditions of Use' },
+    title: { ja: '3. アカウント', en: '3. Accounts' },
+    body: [
+      {
+        ja: '一部のサービス（PlugMap 等）では、任意でアカウントを作成し、クラウド同期等の機能を利用できます。',
+        en: 'Some services (such as PlugMap) let you optionally create an account to use features such as cloud sync.',
+      },
+    ],
+    list: [
+      {
+        ja: 'アカウントの登録・ログインは、メールアドレスとパスワード、Google アカウント、または Apple アカウントにより行えます。',
+        en: 'You may register and sign in with an email address and password, a Google account, or an Apple account.',
+      },
+      {
+        ja: '利用者は、登録情報を正確かつ最新の状態に保つものとし、自己のアカウントの管理について責任を負います。',
+        en: 'You must keep your registration information accurate and up to date, and you are responsible for managing your account.',
+      },
+      {
+        ja: '第三者にアカウントを利用させたり、譲渡・貸与したりしてはなりません。',
+        en: 'You must not let a third party use your account, or transfer or lend it.',
+      },
+      {
+        ja: 'アカウントおよびクラウド上のデータは、アプリ内の削除機能またはサポート窓口への依頼により削除を申し込めます（詳細はプライバシーポリシーおよび各アプリの案内に従います）。',
+        en: 'You may request deletion of your account and cloud data via in-app deletion or by contacting support (see the Privacy Policy and each app’s guidance for details).',
+      },
+    ],
+  },
+  {
+    title: { ja: '4. 利用条件', en: '4. Conditions of Use' },
     list: [
       {
         ja: '本サービスには無料で提供するものと、有料プラン（サブスクリプション等）を含むものがあります。',
@@ -59,7 +90,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '4. 禁止事項', en: '4. Prohibited Conduct' },
+    title: { ja: '5. 禁止事項', en: '5. Prohibited Conduct' },
     body: [
       {
         ja: '利用者は、本サービスの利用にあたり、以下の行為をしてはなりません。',
@@ -88,13 +119,17 @@ const sections = [
         en: 'Inquiries using false information, or repetitive contact that constitutes harassment',
       },
       {
+        ja: '他人のアカウントの不正利用、または虚偽の情報によるアカウント登録',
+        en: 'Unauthorized use of another person’s account, or registering an account with false information',
+      },
+      {
         ja: 'その他、当方が不適切と判断する行為',
         en: 'Any other conduct we reasonably deem inappropriate',
       },
     ],
   },
   {
-    title: { ja: '5. 知的財産権', en: '5. Intellectual Property' },
+    title: { ja: '6. 知的財産権', en: '6. Intellectual Property' },
     body: [
       {
         ja: '本サービスに関するプログラム、デザイン、テキスト、ロゴ、商標その他一切のコンテンツに関する知的財産権は、当方または正当な権利者に帰属します。',
@@ -105,13 +140,13 @@ const sections = [
         en: 'You may not copy, republish, modify, publish, sell, or otherwise use such materials without our prior written permission.',
       },
       {
-        ja: '利用者が本サービス内で作成・入力したデータ（予定など）の権利は、利用者に帰属します。ただし、当方はサービスの提供・改善に必要な範囲で当該データを取り扱うことがあります（詳細はプライバシーポリシーに定めます）。',
-        en: 'Rights in data you create or enter in the Service (such as calendar events) belong to you. We may handle such data as needed to provide and improve the Service (see the Privacy Policy for details).',
+        ja: '利用者が本サービス内で作成・入力したデータ（予定、接続マップ、写真など）の権利は、利用者に帰属します。ただし、当方はサービスの提供・改善に必要な範囲で当該データを取り扱うことがあります（詳細はプライバシーポリシーに定めます）。',
+        en: 'Rights in data you create or enter in the Service (such as calendar events, connection maps, and photos) belong to you. We may handle such data as needed to provide and improve the Service (see the Privacy Policy for details).',
       },
     ],
   },
   {
-    title: { ja: '6. 免責事項', en: '6. Disclaimers' },
+    title: { ja: '7. 免責事項', en: '7. Disclaimers' },
     list: [
       {
         ja: '当方は、本サービスの正確性、完全性、有用性、特定目的への適合性、および稼働の継続について、明示・黙示を問わずいかなる保証も行いません。',
@@ -132,7 +167,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '7. サービスの変更・中断・終了', en: '7. Changes, Suspension, and Termination' },
+    title: { ja: '8. サービスの変更・中断・終了', en: '8. Changes, Suspension, and Termination' },
     body: [
       {
         ja: '当方は、事前の通知なく、本サービスの内容の変更、一時的な中断、または提供の終了を行うことがあります。これにより利用者に生じた損害について、当方は責任を負いません。',
@@ -145,7 +180,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '8. プライバシー', en: '8. Privacy' },
+    title: { ja: '9. プライバシー', en: '9. Privacy' },
     body: [
       {
         ja: '本サービスにおける利用者情報の取り扱いについては、別途定めるプライバシーポリシーに従います。',
@@ -157,7 +192,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '9. 規約の変更', en: '9. Changes to These Terms' },
+    title: { ja: '10. 規約の変更', en: '10. Changes to These Terms' },
     body: [
       {
         ja: '当方は、必要に応じて本規約を変更することがあります。変更後の規約は、本ページに掲載した時点から効力を生じるものとします。変更後に本サービスを利用した場合、変更後の規約に同意したものとみなします。',
@@ -166,7 +201,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '10. お問い合わせ', en: '10. Contact' },
+    title: { ja: '11. お問い合わせ', en: '11. Contact' },
     body: [{ ja: 'Nokorika Studio', en: 'Nokorika Studio' }],
     list: [
       {
@@ -178,7 +213,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '11. 準拠法・管轄', en: '11. Governing Law and Jurisdiction' },
+    title: { ja: '12. 準拠法・管轄', en: '12. Governing Law and Jurisdiction' },
     body: [
       {
         ja: '本規約は日本法に準拠し、日本法に従って解釈されるものとします。本サービスまたは本規約に関して紛争が生じた場合、東京地方裁判所を第一審の専属的合意管轄裁判所とします。',
@@ -232,7 +267,7 @@ const sections = [
       </div>
 
       <p class="date mono">
-        <Bi ja="制定日: 2026年07月01日" en="Effective date: 2026-07-01" />
+        <Bi ja="制定日: 2026年07月01日 / 改定日: 2026年12月10日" en="Effective: 2026-07-01 / Updated: 2026-12-10" />
       </p>
     </div>
   </section>

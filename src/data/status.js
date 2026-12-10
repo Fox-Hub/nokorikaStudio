@@ -28,9 +28,9 @@ export const koecareReleaseStatus = {
 };
 
 export const plugmapReleaseStatus = {
-  stage: 'development',
-  ja: '開発中',
-  en: 'In development',
-  storeUrl: null,
-  appStoreUrl: null,
+  stage: 'released',
+  ja: 'Google Play ・ App Store で公開中',
+  en: 'Available on Google Play & the App Store',
+  storeUrl: 'https://play.google.com/store/apps/details?id=com.nokorikastudio.plugmap',
+  appStoreUrl: 'https://apps.apple.com/jp/app/plugmap-%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E6%8E%A5%E7%B6%9A%E3%83%9E%E3%83%83%E3%83%97/id6843222852',
 };

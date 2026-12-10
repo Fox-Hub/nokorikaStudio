@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import Bi from '../components/Bi.astro';
 import { apps } from '../data/apps.js';
 import { socialLinks } from '../data/social.js';
-import { releaseStatus, koecareReleaseStatus } from '../data/status.js';
+import { releaseStatus, koecareReleaseStatus, plugmapReleaseStatus } from '../data/status.js';
 
 const facts = [
   { ja: '事業者名', en: 'Business name', ja_v: 'Nokorika Studio', en_v: 'Nokorika Studio' },
@@ -22,15 +22,15 @@ const updates = [
   {
     date: '2026.12',
     title: {
-      ja: 'PlugMap の紹介ページを公開',
-      en: 'PlugMap product page is live',
+      ja: 'PlugMap を Google Play・App Store で公開',
+      en: 'PlugMap is on Google Play & the App Store',
     },
     body: {
-      ja: 'ケーブルとデバイスの接続をマップで管理するアプリ PlugMap の紹介ページを公開しました。',
-      en: 'We’ve published a product page for PlugMap, an app that maps cable and device connections.',
+      ja: 'ケーブル接続マップアプリ PlugMap を公開しました。未ログインでも端末内で使え、ログイン時はクラウドへ自動同期します。',
+      en: 'PlugMap, our cable connection map app, is live. Use it on-device without an account, or sign in to sync to the cloud.',
     },
-    href: '/apps/plugmap/',
-    external: false,
+    href: plugmapReleaseStatus.storeUrl || '/apps/plugmap/',
+    external: Boolean(plugmapReleaseStatus.storeUrl),
   },
   {
     date: '2026.11',
@@ -248,8 +248,8 @@ const recentUpdates = updates.slice(0, 3);
         <h2><Bi ja="毎日使うアプリを、一人で作る。" en="Building everyday apps, solo." /></h2>
         <p class="body-text">
           <Bi
-            ja="私たちは、スマートフォン向けアプリケーションの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare を Google Play・App Store で公開し、接続マップ PlugMap も開発しています。"
-            en="We’re a studio that plans and develops smartphone apps. Nokorika and KoeCare are live on Google Play and the App Store, and we’re also building PlugMap, a connection map app."
+            ja="私たちは、スマートフォン向けアプリケーションの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare、接続マップ PlugMap を Google Play・App Store で公開しています。"
+            en="We’re a studio that plans and develops smartphone apps. Nokorika, KoeCare, and PlugMap are live on Google Play and the App Store."
           />
         </p>
         <p class="signature">
