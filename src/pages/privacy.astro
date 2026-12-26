@@ -38,6 +38,10 @@ const sections = [
         ja: 'PlugMap で利用者が登録・添付するデバイス／ケーブルの写真、およびログイン時に同期されるデバイス・ケーブル・接続データ',
         en: 'Photos of devices/cables that you register or attach in PlugMap, and device, cable, and connection data synced when you are signed in',
       },
+      {
+        ja: 'WakuCam のプリセット、作業中のガイド、アプリ設定（端末内のみに保存されます）',
+        en: 'WakuCam presets, the current guides, and app settings (stored only on your device)',
+      },
     ],
   },
   {
@@ -74,6 +78,10 @@ const sections = [
         ja: 'KoeCare の有料機能（サブスクリプション等）の課金は、各ストア経由で行われます。\n- Android: Google Play\n- iOS: App Store\n購入処理は Google または Apple が行い、当方がクレジットカード番号等の決済情報を取得・保存することはありません。',
         en: 'Paid features in KoeCare (such as subscriptions) are billed via the respective store:\n- Android: Google Play\n- iOS: App Store\nGoogle or Apple processes the purchase. We do not collect or store payment details such as credit card numbers.',
       },
+      {
+        ja: 'WakuCam の肌フィルターでは、顔の位置検出に Google ML Kit を利用します。顔映像そのものは Google に送られません。一方で ML Kit は、端末情報、アプリ情報、インストール単位の識別子、処理時間やエラーなどの診断情報を Google に送ることがあります。詳細は Google の ML Kit に関する説明をご確認ください。',
+        en: 'WakuCam uses Google ML Kit for on-device face detection when the skin filter is used. Face frames themselves are not sent to Google. ML Kit may send diagnostic data to Google, such as device information, app information, per-installation identifiers, latency, and error codes. See Google’s ML Kit documentation for details.',
+      },
     ],
   },
   {
@@ -90,6 +98,10 @@ const sections = [
       {
         ja: 'PlugMap では、デバイスやケーブルの写真を登録するため、カメラまたはフォトライブラリへのアクセスをリクエストする場合があります。写真は接続マップの記録のために利用し、ログイン時はクラウドへ同期される場合があります。許可の可否は端末の設定からいつでも変更いただけます。',
         en: 'PlugMap may request access to the camera or photo library so you can attach photos of devices or cables. Photos are used to record your connection map and may be synced to the cloud when you are signed in. You can change this permission anytime in your device settings.',
+      },
+      {
+        ja: 'WakuCam では、ライブカメラ映像の上に補助線を重ねるため、カメラ権限をリクエストします。カメラ映像は補助線を重ねて確認するために使い、写真の撮影・保存は行いません。許可の可否は端末の設定からいつでも変更いただけます。',
+        en: 'WakuCam may request camera permission to overlay guides on a live camera view. The camera is used to check the view with guides; we do not capture or save photos. You can change this permission anytime in your device settings.',
       },
     ],
   },
@@ -164,11 +176,46 @@ const sections = [
     ],
   },
   {
-    title: { ja: '8. データの保管・削除', en: '8. Data Storage and Deletion' },
+    title: { ja: '8. WakuCamについて', en: '8. About WakuCam' },
+    body: [
+      {
+        ja: 'デッサン・構図ガイドアプリ「WakuCam」における利用者情報および端末機能の取り扱いは、次のとおりです。',
+        en: 'For the drawing and composition guide app “WakuCam,” we handle user information and device features as follows.',
+      },
+    ],
+    list: [
+      {
+        ja: 'カメラ映像は、補助線を重ねて表示するために端末内で処理します。写真の撮影・保存はせず、当方のサーバーへ映像を送信しません',
+        en: 'Camera frames are processed on the device to overlay guides. We do not capture or save photos, and we do not send camera frames to our servers',
+      },
+      {
+        ja: '肌フィルターを使うとき、顔の位置検出は端末内で行います。顔画像や検出結果を当方が収集・保存・送信することはありません',
+        en: 'When the skin filter is used, face detection runs on the device. We do not collect, store, or transmit face images or detection results',
+      },
+      {
+        ja: '顔検出には Google ML Kit を利用します。顔映像そのものは Google に送られません。一方で ML Kit は、端末情報、アプリ情報、インストール単位の識別子、処理時間やエラーなどの診断情報を Google に送ることがあります。詳細は Google の ML Kit に関する説明をご確認ください',
+        en: 'Face detection uses Google ML Kit. Face frames themselves are not sent to Google. ML Kit may send diagnostic data to Google, such as device information, app information, per-installation identifiers, latency, and error codes. See Google’s ML Kit documentation for details',
+      },
+      {
+        ja: 'プリセット、作業中のガイド、アプリ設定は端末内のみに保存されます。ログイン、クラウド同期、広告、当方によるアクセス解析はありません',
+        en: 'Presets, the current guides, and app settings are stored only on the device. There is no sign-in, cloud sync, ads, or analytics from us',
+      },
+      {
+        ja: 'アプリを削除すると、端末内のプリセットと設定も削除されます',
+        en: 'Uninstalling the app deletes the presets and settings stored on the device',
+      },
+    ],
+  },
+  {
+    title: { ja: '9. データの保管・削除', en: '9. Data Storage and Deletion' },
     body: [
       {
         ja: '端末内に保存された予定データ（ノコリカ）、計測履歴・設定（KoeCare）、ならびに未ログイン時の PlugMap データは、アプリをアンインストールすることで削除されます。',
         en: 'Event data stored on your device (Nokorika), measurement history and settings (KoeCare), and PlugMap data while signed out are deleted when the app is uninstalled.',
+      },
+      {
+        ja: '端末内に保存された WakuCam のプリセット、作業中のガイド、設定は、アプリをアンインストールすることで削除されます。',
+        en: 'WakuCam presets, current guides, and settings stored on your device are deleted when the app is uninstalled.',
       },
       {
         ja: 'PlugMap のクラウド同期データは、ログイン中にクラウド上へ保存されます。アカウント削除（手順: /apps/plugmap/delete-account/）またはサポート窓口への削除依頼により、クラウド上のデータの削除に対応します。',
@@ -181,7 +228,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '9. お問い合わせ窓口', en: '9. Contact' },
+    title: { ja: '10. お問い合わせ窓口', en: '10. Contact' },
     body: [{ ja: 'Nokorika Studio', en: 'Nokorika Studio' }],
     list: [
       { ja: 'メールアドレス: contact@nokorikastudio.com', en: 'Email: contact@nokorikastudio.com' },
@@ -189,7 +236,7 @@ const sections = [
     ],
   },
   {
-    title: { ja: '10. プライバシーポリシーの変更について', en: '10. Changes to This Policy' },
+    title: { ja: '11. プライバシーポリシーの変更について', en: '11. Changes to This Policy' },
     body: [
       {
         ja: '本ポリシーの内容は、法令の変更やサービス内容の変更に伴い、予告なく改定することがあります。改定後の内容は、本ページに掲載した時点から効力を生じるものとします。',
@@ -202,8 +249,8 @@ const sections = [
 <Layout
   title="プライバシーポリシー｜Nokorika Studio"
   titleEn="Privacy Policy｜Nokorika Studio"
-  description="Nokorika Studioが提供するアプリ（ノコリカ・KoeCare・PlugMap等）のプライバシーポリシーです。"
-  descriptionEn="Privacy policy for apps by Nokorika Studio, including Nokorika, KoeCare, and PlugMap."
+  description="Nokorika Studioが提供するアプリ（ノコリカ・KoeCare・PlugMap・WakuCam等）のプライバシーポリシーです。"
+  descriptionEn="Privacy policy for apps by Nokorika Studio, including Nokorika, KoeCare, PlugMap, and WakuCam."
 >
   <Header slot="header" />
 
@@ -237,7 +284,7 @@ const sections = [
       </div>
 
       <p class="date mono">
-        <Bi ja="制定日: 2026年07月01日 / 改定日: 2026年12月10日" en="Effective: 2026-07-01 / Updated: 2026-12-10" />
+        <Bi ja="制定日: 2026年07月01日 / 改定日: 2026年12月26日" en="Effective: 2026-07-01 / Updated: 2026-12-26" />
       </p>
     </div>
   </section>
