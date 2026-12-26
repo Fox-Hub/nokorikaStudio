@@ -1,0 +1,660 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Bi from '../../components/Bi.astro';
+import { apps } from '../../data/apps.js';
+
+const app = apps.find((a) => a.id === 'wakucam') ?? {
+  status: { ja: '開発中', en: 'In development' },
+};
+
+const useCases = [
+  {
+    num: '01',
+    title: { ja: 'イラスト・デッサンの練習で', en: 'For illustration and drawing practice' },
+    body: {
+      ja: '顔の球、頭身、顔ガイドを実物や自分の顔に重ねて、プロポーションを確認できます。',
+      en: 'Overlay a face sphere, head scale, or face guide on a model or your own face to check proportions.',
+    },
+  },
+  {
+    num: '02',
+    title: { ja: '写真・動画の構図を考えるときに', en: 'When planning a photo or video composition' },
+    body: {
+      ja: '三分割、格子、透視のガイドをライブビューに出して、撮る前に構図を決められます。',
+      en: 'Show rule-of-thirds, grid, or perspective guides on the live view and decide the composition before you shoot.',
+    },
+  },
+  {
+    num: '03',
+    title: { ja: '講師・制作の現場で', en: 'In teaching and production' },
+    body: {
+      ja: 'よく使うガイドの組み合わせをプリセットとして端末に保存し、次回すぐ呼び出せます。',
+      en: 'Save a frequently used set of guides as a preset on the device, and bring it back next time.',
+    },
+  },
+];
+
+const features = [
+  {
+    num: '01',
+    title: { ja: '補助線を重ねる', en: 'Overlay the guides' },
+    body: {
+      ja: '基準線、人物・顔、構図、図形の23種から選べます。よく使う5種は画面右のパレットから、残りはカテゴリ別のカタログから追加できます。',
+      en: 'Choose from 23 guides across basics, figure and face, composition, and shapes. Five frequent types sit on the side palette; the rest open from a catalog by category.',
+    },
+  },
+  {
+    num: '02',
+    title: { ja: '動かして合わせる', en: 'Move them into place' },
+    body: {
+      ja: '線を選んで移動し、拡大縮小・回転できます。曲線はハンドルで曲がり具合を変え、色・太さ・不透明度も調整できます。',
+      en: 'Select a line, then move, scale, or rotate it. Curve guides have handles for the bend, and you can change color, thickness, and opacity.',
+    },
+  },
+  {
+    num: '03',
+    title: { ja: '見て合わせる', en: 'Check while you look' },
+    body: {
+      ja: '「固定」で映像を止められます。写真は保存しません。二本指でズームし、空いているところをタップしてピントを合わせられます。',
+      en: 'Freeze the view when you need a still frame. Photos are not saved. Pinch to zoom, and tap an empty area to focus.',
+    },
+  },
+  {
+    num: '04',
+    title: { ja: 'プリセットとして残す', en: 'Keep a preset' },
+    body: {
+      ja: '「三分割」「顔の基本」「全身プロポ」「一点透視」を同梱しています。自分で作った組み合わせも、名前を付けて端末に保存できます。',
+      en: 'Built-in presets include rule of thirds, basic face, full-body proportions, and one-point perspective. You can also name and save your own set on the device.',
+    },
+  },
+];
+
+const guideCategories = [
+  {
+    name: { ja: '基準線', en: 'Basics' },
+    items: {
+      ja: '横線、縦線、斜め、十字、アタリ、点、目盛り',
+      en: 'Horizontal, vertical, diagonal, cross, mark, point, ticks',
+    },
+  },
+  {
+    name: { ja: '人物・顔', en: 'Figure & face' },
+    items: {
+      ja: '頭身、顔の球、斜め顔、顔ガイド、弓なり、縦カーブ、S字',
+      en: 'Head scale, face sphere, tilted face, face guide, bow, vertical curve, S-curve',
+    },
+  },
+  {
+    name: { ja: '構図', en: 'Composition' },
+    items: {
+      ja: '三分割、細格子、平行、放射',
+      en: 'Rule of thirds, fine grid, parallels, radial',
+    },
+  },
+  {
+    name: { ja: '図形', en: 'Shapes' },
+    items: {
+      ja: '円、弧、四角、三角、ひし形',
+      en: 'Ellipse, arc, rectangle, triangle, diamond',
+    },
+  },
+];
+
+const screenshots = [
+  {
+    title: { ja: 'カメラ', en: 'Camera' },
+    caption: {
+      ja: 'ライブ映像の上にガイドを重ね、右のパレットから線を足せます。',
+      en: 'Overlay guides on the live view, and add lines from the palette on the right.',
+    },
+  },
+  {
+    title: { ja: '線カタログ', en: 'Line catalog' },
+    caption: {
+      ja: '23種の補助線を、基準線・人物・構図・図形のカテゴリから選べます。',
+      en: 'Pick from 23 guides, grouped into basics, figure, composition, and shapes.',
+    },
+  },
+  {
+    title: { ja: 'プリセット', en: 'Presets' },
+    caption: {
+      ja: '同梱のガイド一式と、自分で保存したマイプリセットを呼び出せます。',
+      en: 'Apply a built-in set, or one of the presets you saved yourself.',
+    },
+  },
+  {
+    title: { ja: '設定', en: 'Settings' },
+    caption: {
+      ja: '鏡像、内カメラ、線の太さ、不透明度、ガイド全体の濃さを変えられます。',
+      en: 'Adjust mirror, front camera, line thickness, opacity, and overall guide strength.',
+    },
+  },
+];
+
+const devLog = [
+  {
+    date: '2026.12.26',
+    title: { ja: '紹介ページを公開', en: 'Product page published' },
+    body: {
+      ja: 'WakuCam の紹介ページを nokorikastudio.com に公開しました。ライブ映像への補助線重ね、自分用ガイドの組み立て、端末内保存の概要をまとめています。',
+      en: 'The WakuCam product page is live on nokorikastudio.com, covering live overlays, assembling a personal guide set, and on-device storage.',
+    },
+  },
+  {
+    date: '2026.12.18',
+    title: { ja: '「WakuCam」に改名し、補助線を23種に', en: 'Renamed to WakuCam; guides expanded to 23' },
+    body: {
+      ja: '同名アプリとの混同を避けるため、「構図カメラ」から「WakuCam」に改名しました。斜め顔、弓なり、縦カーブ、S字を追加し、カタログをカテゴリ別にしています。',
+      en: 'Renamed from “構図カメラ” to WakuCam to avoid confusion with an existing app of the same name. Added tilted face, bow, vertical curve, and S-curve, and grouped the catalog by category.',
+    },
+  },
+  {
+    date: '2026.12.15',
+    title: { ja: '開発を開始', en: 'Development started' },
+    body: {
+      ja: 'ライブカメラ映像の上に、デッサン・構図用の補助線を重ねて確かめる参照ツールとして開発を始めました。まずは「補助線を重ねて確かめる」体験を先に作っています。',
+      en: 'Started building a reference tool that overlays drawing and composition guides on a live camera view. The first step is checking with overlays before adding capture.',
+    },
+  },
+];
+---
+<Layout
+  title="WakuCam | デッサン・構図ガイド｜Nokorika Studio"
+  titleEn="WakuCam | Drawing & Composition Guides｜Nokorika Studio"
+  description="ライブカメラ映像の上に、デッサンや構図のための補助線を重ねて組み立てる参照ツールです。"
+  descriptionEn="A reference tool for overlaying drawing and composition guides on a live camera view."
+>
+  <Header slot="header" />
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy" data-reveal>
+        <span class="date-stamp mono">
+          <Bi ja="COMPOSITION GUIDES" en="COMPOSITION GUIDES" />
+        </span>
+        <h1>
+          <span class="i18n" data-lang="ja">見ながら、ガイドを<br /><em class="accent-word">組み立てる。</em></span>
+          <span class="i18n" data-lang="en">Build your guides<br /><em class="accent-word">while you look.</em></span>
+        </h1>
+        <p class="lead">
+          <span class="i18n" data-lang="ja">
+            <strong>WakuCam</strong>
+            は、ライブカメラ映像の上にデッサン・構図用の補助線を重ねて、自分用のガイドを組み立てるスマートフォン向けアプリです。
+          </span>
+          <span class="i18n" data-lang="en">
+            <strong>WakuCam</strong>
+            is a smartphone app for overlaying drawing and composition guides on a live camera view, then assembling a set that fits how you work.
+          </span>
+        </p>
+        <div class="hero-cta">
+          <span class="tag">
+            <Bi ja={app.status.ja} en={app.status.en} />
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-view hover-lift" data-tilt data-reveal aria-hidden="true">
+        <div class="view-head mono">
+          <Bi ja="ライブビュー" en="Live view" />
+        </div>
+        <svg class="view-svg" viewBox="0 0 320 240" role="presentation">
+          <rect class="view-frame" x="16" y="16" width="288" height="208" rx="16" />
+          <line class="guide-line" x1="112" y1="16" x2="112" y2="224" />
+          <line class="guide-line" x1="208" y1="16" x2="208" y2="224" />
+          <line class="guide-line" x1="16" y1="85" x2="304" y2="85" />
+          <line class="guide-line" x1="16" y1="155" x2="304" y2="155" />
+          <circle class="guide-sphere" cx="160" cy="118" r="46" />
+          <ellipse class="guide-sphere" cx="160" cy="118" rx="46" ry="16" />
+          <line class="guide-sphere-line" x1="160" y1="72" x2="160" y2="164" />
+          <line class="guide-sphere-line" x1="114" y1="118" x2="206" y2="118" />
+        </svg>
+        <div class="view-legend mono">
+          <Bi ja="三分割 + 顔の球" en="Rule of thirds + face sphere" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <span class="section-number mono">01</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="概要" en="Overview" /></p>
+      <h2 data-reveal>
+        <Bi ja="補助線を重ねて、確かめる。" en="Overlay the guides, then check." />
+      </h2>
+      <p class="body-text" data-reveal>
+        <Bi
+          ja="既存のアプリを見ても、欲しい補助線が揃っていなかったことから作り始めました。顔の球や頭身、三分割や透視など、必要な線を自分で重ね、動かして合わせられます。カメラ映像は端末内でのみ処理し、サーバーへは送りません。いまは「補助線を重ねて確かめる」体験を先に作っており、補助線ごと撮影して保存する機能は今後の予定です。"
+          en="We started building this because existing apps didn’t have the guides we wanted. Overlay face spheres, head proportions, rule-of-thirds, or perspective lines, then move and fit them yourself. Camera frames stay on the device and are not sent to a server. For now the focus is checking with overlays; capturing a photo with the guides is planned for later."
+        />
+      </p>
+    </div>
+  </section>
+
+  <section id="usecases">
+    <span class="section-number mono">02</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="使い方" en="Use cases" /></p>
+      <h2 data-reveal>
+        <Bi ja="確かめたい場面に、ガイドを合わせる。" en="Fit the guides to the moment you want to check." />
+      </h2>
+      <ul class="usecase-list" data-reveal="stagger">
+        {useCases.map((item) => (
+          <li class="usecase-row">
+            <span class="mono cell-num">{item.num}</span>
+            <div>
+              <h3><Bi ja={item.title.ja} en={item.title.en} /></h3>
+              <p><Bi ja={item.body.ja} en={item.body.en} /></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="product">
+    <span class="section-number mono">03</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="できること" en="Features" /></p>
+      <h2 data-reveal>
+        <Bi ja="線を足して、動かして、残す。" en="Add lines, move them, keep the set." />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="ライブ映像の上で、自分用のガイド一式を組み立てられることを意識しています。"
+          en="Built so you can assemble a personal guide set on top of the live view."
+        />
+      </p>
+
+      <ul class="feature-grid" data-reveal="stagger">
+        {features.map((f) => (
+          <li class="hover-lift">
+            <span class="mono cell-num">{f.num}</span>
+            <h3><Bi ja={f.title.ja} en={f.title.en} /></h3>
+            <p><Bi ja={f.body.ja} en={f.body.en} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="guides">
+    <span class="section-number mono">04</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="ガイド" en="Guides" /></p>
+      <h2 data-reveal>
+        <Bi ja="23種の補助線。" en="23 guide types." />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="まっすぐな基準線から、顔やポーズ用の曲線まで揃えています。必要な線だけを重ねて使えます。"
+          en="From straight reference lines to curves for faces and poses. Overlay only the lines you need."
+        />
+      </p>
+
+      <ul class="guide-list" data-reveal="stagger">
+        {guideCategories.map((cat) => (
+          <li class="guide-row">
+            <h3><Bi ja={cat.name.ja} en={cat.name.en} /></h3>
+            <p><Bi ja={cat.items.ja} en={cat.items.en} /></p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="guide-note" data-reveal>
+        <Bi
+          ja="斜め顔、弓なり、縦カーブ、S字は、カーブの強さを画面上で調整できます。"
+          en="Tilted face, bow, vertical curve, and S-curve let you adjust the bend on screen."
+        />
+      </p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <span class="section-number mono">05</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="プライバシー" en="Privacy" /></p>
+      <h2 data-reveal>
+        <Bi ja="カメラも、ガイドも、端末の中で。" en="Camera and guides stay on the device." />
+      </h2>
+      <p class="body-text" data-reveal>
+        <Bi
+          ja="カメラ映像は端末内でのみ処理し、サーバーへ送信しません。プリセットと作業中のガイドは端末内に保存されます。ログインやクラウド同期はありません。"
+          en="Camera frames are processed only on the device and are not sent to a server. Presets and the current guides are stored on the device. There is no sign-in or cloud sync."
+        />
+      </p>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <span class="section-number mono">06</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="画面" en="Screens" /></p>
+      <h2 data-reveal>
+        <Bi ja="主な画面" en="Key screens" />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="カメラ、線カタログ、プリセット、設定の画面イメージです。左右の矢印や横スクロールでご覧いただけます。"
+          en="Screens for the camera, line catalog, presets, and settings. Use the arrows or scroll sideways to browse."
+        />
+      </p>
+
+      <div class="rail" data-screenshot-rail data-reveal="stagger">
+        {screenshots.map((s) => (
+          <figure class="rail-card" data-rail-card>
+            <span class="pin" aria-hidden="true"></span>
+            <div class="rail-frame" data-tilt>
+              <div class="rail-placeholder">
+                <span class="mono">SCREEN</span>
+                <Bi ja="画像準備中" en="Image coming soon" />
+              </div>
+            </div>
+            <figcaption class="rail-caption">
+              <strong><Bi ja={s.title.ja} en={s.title.en} /></strong>
+              <Bi ja={s.caption.ja} en={s.caption.en} />
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="rail-controls">
+        <button
+          type="button"
+          class="rail-arrow"
+          data-rail-prev
+          aria-label="Previous screenshot / 前の画面"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="rail-dots">
+          {screenshots.map((s, i) => (
+            <button
+              type="button"
+              data-rail-dot
+              class={i === 0 ? 'is-active' : ''}
+              aria-label={`${s.title.ja} / ${s.title.en}`}
+            ></button>
+          ))}
+        </div>
+        <button
+          type="button"
+          class="rail-arrow"
+          data-rail-next
+          aria-label="Next screenshot / 次の画面"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="devlog">
+    <span class="section-number mono">07</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="開発ログ" en="Development log" /></p>
+      <h2 data-reveal>
+        <Bi ja="WakuCam の開発状況" en="WakuCam development status" />
+      </h2>
+      <p class="body-text product-lead" data-reveal>
+        <Bi
+          ja="企画から機能追加までの履歴です。ストア公開後はここに追記していきます。"
+          en="A timeline from planning through feature work. Store releases will be added here."
+        />
+      </p>
+
+      <ul class="devlog-list" data-reveal="stagger">
+        {devLog.map((entry) => (
+          <li class="devlog-item">
+            <span class="devlog-date mono">{entry.date}</span>
+            <p class="devlog-title"><Bi ja={entry.title.ja} en={entry.title.en} /></p>
+            <p class="devlog-body"><Bi ja={entry.body.ja} en={entry.body.en} /></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="scope">
+    <span class="section-number mono">08</span>
+    <div class="wrap">
+      <p class="eyebrow"><Bi ja="いまの範囲" en="Current scope" /></p>
+      <h2 data-reveal>
+        <Bi ja="いまできること、これから足すこと。" en="What works now, and what comes next." />
+      </h2>
+      <p class="body-text" data-reveal>
+        <Bi
+          ja="いまは、カメラに補助線を重ねて自分用ガイドを組み立て、端末に保存するところまで使えます。写真の撮影・保存は、これからの実装予定です。ストア公開に向けた準備も進めています。掲載内容はアップデートに応じて更新される場合があります。"
+          en="For now you can overlay guides on the camera, assemble a personal set, and save it on the device. Photo capture and saving are planned next. Store release prep is still underway. Details on this page may be updated as the app evolves."
+        />
+      </p>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+
+  <style>
+    .hero {
+      padding-top: clamp(56px, 9vw, 96px);
+      padding-bottom: clamp(24px, 4vw, 40px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 6vw, 72px);
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      margin: 18px 0 20px;
+    }
+    .hero-copy .accent-word {
+      font-size: 1.08em;
+    }
+    .lead {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 46ch;
+    }
+    .lead strong {
+      color: var(--ink);
+    }
+    .hero-cta {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-view {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .view-head {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .view-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .view-frame {
+      fill: color-mix(in srgb, var(--paper) 80%, var(--line));
+      stroke: var(--line);
+      stroke-width: 1.5;
+    }
+    .guide-line {
+      stroke: var(--accent);
+      stroke-width: 1.4;
+      opacity: 0.55;
+    }
+    .guide-sphere,
+    .guide-sphere-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.6;
+    }
+    .guide-sphere-line {
+      opacity: 0.8;
+    }
+    .view-legend {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .body-text {
+      color: var(--ink-soft);
+      max-width: 52ch;
+    }
+    #overview > .wrap,
+    #usecases > .wrap,
+    #product > .wrap,
+    #guides > .wrap,
+    #privacy > .wrap,
+    #screenshots > .wrap,
+    #devlog > .wrap,
+    #scope > .wrap {
+      position: relative;
+      z-index: 1;
+    }
+    #overview h2,
+    #usecases h2,
+    #product h2,
+    #guides h2,
+    #privacy h2,
+    #screenshots h2,
+    #devlog h2,
+    #scope h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      margin: 10px 0 16px;
+    }
+    #screenshots .rail-controls {
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #screenshots .rail-dots {
+      justify-content: center;
+      flex: 1;
+    }
+    .product-lead {
+      margin-bottom: 36px;
+    }
+    .cell-num {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .usecase-list,
+    .guide-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .usecase-row,
+    .guide-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .guide-row {
+      grid-template-columns: minmax(88px, 140px) 1fr;
+    }
+    .usecase-row .cell-num {
+      margin: 4px 0 0;
+    }
+    .usecase-row h3,
+    .guide-row h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+    .usecase-row p,
+    .guide-row p {
+      margin: 0;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      font-size: 0.95rem;
+    }
+
+    .feature-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .feature-grid li {
+      background: var(--paper);
+      padding: 28px;
+    }
+    .feature-grid h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .feature-grid p {
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .guide-note {
+      margin-top: 20px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      max-width: 52ch;
+    }
+
+    .rail-frame {
+      aspect-ratio: 9 / 16;
+      display: grid;
+      place-items: center;
+    }
+    .rail-placeholder {
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 24px;
+    }
+    .rail-placeholder .mono {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--status);
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .usecase-row,
+      .guide-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</Layout>

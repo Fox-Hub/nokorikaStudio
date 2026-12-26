@@ -75,12 +75,15 @@ const updates = [
 
 // ホームは最新3件のみ。アプリ固有の履歴は各 apps/*/開発ログへ。
 const recentUpdates = updates.slice(0, 3);
+
+const publishedApps = apps.filter((app) => app.status.stage === 'released');
+const inDevelopmentApps = apps.filter((app) => app.status.stage !== 'released');
 ---
 <Layout
   title="Nokorika Studio | スマートフォンアプリ開発"
   titleEn="Nokorika Studio | Smartphone App Development"
-  description="Nokorika Studio はスマートフォン向けアプリの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare、接続マップ PlugMap、営業日計算ツールなどを手がけています。"
-  descriptionEn="Nokorika Studio plans and develops smartphone apps, including Nokorika, KoeCare, PlugMap, and a free business day calculator."
+  description="Nokorika Studio はスマートフォン向けアプリの企画・開発を行う事業者です。カレンダーアプリ Nokorika、騒音計測アプリ KoeCare、接続マップ PlugMap、構図ガイド WakuCam、営業日計算ツールなどを手がけています。"
+  descriptionEn="Nokorika Studio plans and develops smartphone apps, including Nokorika, KoeCare, PlugMap, WakuCam, and a free business day calculator."
 >
   <Header slot="header" />
 
@@ -118,13 +121,16 @@ const recentUpdates = updates.slice(0, 3);
       </h2>
       <p class="body-text apps-lead" data-reveal>
         <Bi
-          ja="公開中のプロダクトを紹介します。"
-          en="Our products currently available."
+          ja="公開中のプロダクトと、開発中のアプリを紹介します。"
+          en="Products currently available, plus apps still in development."
         />
       </p>
 
+      <p class="apps-group-label mono" data-reveal>
+        <Bi ja="公開中" en="Available" />
+      </p>
       <ul class="app-list" data-reveal="stagger">
-        {apps.map((app) => (
+        {publishedApps.map((app) => (
           <li>
             <a class="app-row" href={app.href}>
               <div class="app-meta">
@@ -149,6 +155,40 @@ const recentUpdates = updates.slice(0, 3);
           </li>
         ))}
       </ul>
+
+      {inDevelopmentApps.length > 0 && (
+        <div class="apps-dev">
+          <p class="apps-group-label mono" data-reveal>
+            <Bi ja="開発中" en="In development" />
+          </p>
+          <ul class="app-list" data-reveal="stagger">
+            {inDevelopmentApps.map((app) => (
+              <li>
+                <a class="app-row" href={app.href}>
+                  <div class="app-meta">
+                    <span class="app-category mono">
+                      <Bi ja={app.category.ja} en={app.category.en} />
+                    </span>
+                    <h3>
+                      {app.name}
+                      {app.nameJa !== app.name && (
+                        <span class="app-name-ja i18n" data-lang="ja">（{app.nameJa}）</span>
+                      )}
+                    </h3>
+                    <p><Bi ja={app.summary.ja} en={app.summary.en} /></p>
+                  </div>
+                  <div class="app-side">
+                    <span class="tag">
+                      <Bi ja={app.status.ja} en={app.status.en} />
+                    </span>
+                    <span class="app-arrow mono" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 
@@ -340,6 +380,16 @@ const recentUpdates = updates.slice(0, 3);
     .apps-lead,
     .social-lead {
       margin-bottom: 36px;
+    }
+    .apps-group-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 0 0 4px;
+    }
+    .apps-dev {
+      margin-top: 40px;
     }
     .body-text {
       color: var(--ink-soft);

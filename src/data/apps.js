@@ -2,6 +2,7 @@ import {
   releaseStatus as nokorikaStatus,
   koecareReleaseStatus,
   plugmapReleaseStatus,
+  wakucamReleaseStatus,
 } from './status.js';
 
 // ホームのアプリ一覧などで使うカタログ。
@@ -60,6 +61,24 @@ export const apps = [
       en: plugmapReleaseStatus.en,
       storeUrl: plugmapReleaseStatus.storeUrl,
       appStoreUrl: plugmapReleaseStatus.appStoreUrl,
+    },
+  },
+  {
+    id: 'wakucam',
+    href: '/apps/wakucam/',
+    name: 'WakuCam',
+    nameJa: 'WakuCam',
+    category: { ja: '構図ガイド', en: 'Composition guides' },
+    summary: {
+      ja: 'ライブカメラ映像に、デッサン・構図用の補助線を重ねて組み立てる参照ツール。開発中。',
+      en: 'A reference tool for overlaying drawing and composition guides on a live camera view. In development.',
+    },
+    status: {
+      stage: wakucamReleaseStatus.stage,
+      ja: wakucamReleaseStatus.ja,
+      en: wakucamReleaseStatus.en,
+      storeUrl: wakucamReleaseStatus.storeUrl,
+      appStoreUrl: wakucamReleaseStatus.appStoreUrl,
     },
   },
 ];
